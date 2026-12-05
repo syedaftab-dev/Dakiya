@@ -1,0 +1,20 @@
+{
+  "name": "dakiya",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @dakiya/api --filter @dakiya/web dev",
+    "build": "pnpm --filter @dakiya/shared build && pnpm --filter @dakiya/api build && pnpm --filter @dakiya/web build",
+    "test": "pnpm --filter @dakiya/shared test && pnpm --filter @dakiya/api test && pnpm --filter @dakiya/web test",
+    "db:generate": "pnpm --filter @dakiya/api db:generate",
+    "db:migrate": "pnpm --filter @dakiya/api db:migrate",
+    "db:push": "pnpm --filter @dakiya/api db:push",
+    "seed": "pnpm --filter @dakiya/api exec tsx ../../scripts/seed.ts",
+    "verify-domains": "pnpm --filter @dakiya/api exec tsx ../../scripts/verify-domains.ts",
+    "guess-emails": "pnpm --filter @dakiya/api exec tsx ../../scripts/guess-emails.ts"
+  }
+}

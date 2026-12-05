@@ -1,0 +1,74 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkDomainDns } from '../apps/api/src/services/emailfind/finder.js';
+import { parseCsv } from './csv.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.resolve(__dirname, '../data');
+
+async function main() {
+  const csv = await fs.readFile(path.join(DATA_DIR, 'startups.seed.csv'), 'utf8');
+  const rows = parseCsv(csv).slice(0, 25);
+
+  console.log(`Running real DNS checks (MX + SPF + catch-all probe) on ${rows.length} domains...`);
+
+  const results = [];
+  for (const row of rows) {
+    const domain = row.domain!;
+    const check = await checkDomainDns(domain, { probeCatchAll: true });
+    results.push({
+      name: row.name!,
+      domain,
+      ...check,
+    });
+    console.log(
+      `[${check.status}] ${domain} -> MX=${check.mxOk} SPF=${check.spfOk} catchAll=${check.catchAll}`
+    );
+  }
+
+  const mxOkCount = results.filter((r) => r.mxOk).length;
+  const spfOkCount = results.filter((r) => r.spfOk).length;
+  const catchAllYes = results.filter((r) => r.catchAll === true).length;
+  const catchAllNo = results.filter((r) => r.catchAll === false).length;
+  const catchAllUnknown = results.filter((r) => r.catchAll === null).length;
+
+  const lines = [
+    '# Email Sample Verification Report (25 Real Indian Startup Domains)',
+    '',
+    `Run timestamp: \`${new Date().toISOString()}\``,
+    '',
+    '## Summary',
+    `- Domains tested: **${results.length}**`,
+    `- MX records found: **${mxOkCount}/${results.length}**`,
+    `- SPF TXT present: **${spfOkCount}/${results.length}**`,
+    `- Catch-all SMTP probe: **${catchAllYes}** catch-all, **${catchAllNo}** rejected random alias, **${catchAllUnknown}** unprobed/port-25 blocked`,
+    '',
+    '> Note: No real founder mailboxes were probed or emailed. The catch-all probe tests only a synthetic nonexistent alias (`dakiya-nonexistent-<ts>@domain`) when TCP port 25 is reachable.',
+    '',
+    '## Results Table',
+    '',
+    '| Startup | Domain | MX OK | Primary MX | SPF | Catch-all | Status | Pattern Prior |',
+    '|---|---|---|---|---|---|---|---|',
+    ...results.map((r) => {
+      const mxHost = r.mxRecords[0] ?? '—';
+      const catchStr = r.catchAll === null ? 'unprobed (port 25 blocked/timeout)' : r.catchAll ? 'yes' : 'no';
+      return `| ${r.name} | \`${r.domain}\` | ${r.mxOk ? 'yes' : 'no'} | \`${mxHost}\` | ${r.spfOk ? 'yes' : 'no'} | ${catchStr} | \`${r.status}\` | \`first@\` (48%), \`first.last@\` (32%) |`;
+    }),
+    '',
+    '## Cost per 1,000 Founders (Arithmetic)',
+    '- **Free tier (implemented here):** DNS MX/SPF + pattern priors = **₹0** (hosting cost only). Catch-all domains cannot confirm individual mailboxes.',
+    '- **Paid verification tier (described):** Published pay-as-you-go verification list prices (NeverBounce / Bouncer / ZeroBounce class) are roughly **$8–$13 per 1,000 checks**.',
+    '- Checking the top 2 patterns (`first@`, `first.last@`) per founder = 2,000 checks per 1,000 founders = **$16–$26**.',
+    '- Checking all 6 patterns per founder = 6,000 checks per 1,000 founders = **$48–$78** (many vendors refund or skip catch-all unknowns).',
+  ];
+
+  const reportPath = path.join(DATA_DIR, 'email_sample_report.md');
+  await fs.writeFile(reportPath, lines.join('\n') + '\n', 'utf8');
+  console.log(`Saved report to ${reportPath}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

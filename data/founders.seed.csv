@@ -1,0 +1,327 @@
+startup_slug,name,role,college,prev_companies,hometown,city,linkedin_url,twitter_url,bio,source_url
+sarvam-ai,Vivek Raghavan,Co-founder,,,,Bengaluru,,,,https://www.sarvam.ai
+sarvam-ai,Pratyush Kumar,Co-founder,,,,Bengaluru,,,,https://www.sarvam.ai
+truefoundry,Nikunj Bajaj,Co-founder,,,,Bengaluru,,,,https://www.truefoundry.com
+truefoundry,Abhishek Choudhary,Co-founder,,,,Bengaluru,,,,https://www.truefoundry.com
+truefoundry,Anuraag Gutgutia,Co-founder,,,,Bengaluru,,,,https://www.truefoundry.com
+portkey,Rohit Agarwal,Co-founder,,,,Bengaluru,,,,https://portkey.ai
+portkey,Ayush Garg,Co-founder,,,,Bengaluru,,,,https://portkey.ai
+signoz,Pranay Prateek,Co-founder,,,,Bengaluru,,,,https://signoz.io
+signoz,Ankit Nayan,Co-founder,,,,Bengaluru,,,,https://signoz.io
+appsmith,Abhishek Nayak,Co-founder,,,,Bengaluru,,,,https://www.appsmith.com
+appsmith,Arpit Mohan,Co-founder,,,,Bengaluru,,,,https://www.appsmith.com
+appsmith,Nikhil Nandagopal,Co-founder,,,,Bengaluru,,,,https://www.appsmith.com
+composio,Soham Ganatra,Co-founder,,,,Bengaluru,,,,https://composio.dev
+composio,Karan Vaidya,Co-founder,,,,Bengaluru,,,,https://composio.dev
+setu,Sahil Kini,Co-founder,NLSIU Bengaluru,,,Bengaluru,,,,https://setu.co
+setu,Nikhil Kumar,Co-founder,NSIT Delhi,,,Bengaluru,,,,https://setu.co
+juspay,Vimal Kumar,Co-founder,College of Engineering Guindy,,,Bengaluru,,,,https://juspay.in
+juspay,Ramanathan RV,Co-founder,College of Engineering Guindy,,,Bengaluru,,,,https://juspay.in
+juspay,Sheetal Lalwani,Co-founder,IIT Bombay,,,Bengaluru,,,,https://juspay.in
+sprinto,Girish Redekar,Co-founder,IIT Bombay,,,Bengaluru,,,,https://sprinto.com
+sprinto,Raghuveer Kancherla,Co-founder,IIT Bombay,,,Bengaluru,,,,https://sprinto.com
+hasura,Tanmai Gopal,Co-founder,IIT Madras,,,Bengaluru,,,,https://hasura.io
+hasura,Rajoshi Ghosh,Co-founder,IIT Madras,,,Bengaluru,,,,https://hasura.io
+tooljet,Navaneeth Padanna Kalathil,Founder,,,,Bengaluru,,,,https://www.tooljet.com
+browserstack,Ritesh Arora,Co-founder,IIT Bombay,,,Mumbai,,,,https://www.browserstack.com
+browserstack,Nakul Aggarwal,Co-founder,IIT Bombay,,,Mumbai,,,,https://www.browserstack.com
+cutshort,Nikunj Verma,Co-founder,,,,Pune,,,,https://cutshort.io
+cutshort,Anubhav Gupta,Co-founder,,,,Pune,,,,https://cutshort.io
+cutshort,Neha Verma,Co-founder,,,,Pune,,,,https://cutshort.io
+weekday,Amit Singh,Co-founder,,,,Bengaluru,,,,https://www.weekday.works
+weekday,Chetan Agrawal,Co-founder,,,,Bengaluru,,,,https://www.weekday.works
+weekday,Anubhav Sonthalia,Co-founder,,,,Bengaluru,,,,https://www.weekday.works
+unstop,Ankit Aggarwal,Founder,,,,New Delhi,,,,https://unstop.com
+qure-ai,Prashant Warier,Co-founder,,,,Mumbai,,,,https://www.qure.ai
+qure-ai,Pooja Rao,Co-founder,,,,Mumbai,,,,https://www.qure.ai
+dehaat,Shashank Kumar,Co-founder,,,,Gurugram,,,,https://dehaat.in
+dehaat,Amrendra Singh,Co-founder,,,,Gurugram,,,,https://dehaat.in
+dehaat,Adarsh Srivastava,Co-founder,,,,Gurugram,,,,https://dehaat.in
+dehaat,Shyam Sundar Singh,Co-founder,,,,Gurugram,,,,https://dehaat.in
+porter,Pranav Goel,Co-founder,,,,Bengaluru,,,,https://porter.in
+porter,Uttam Digga,Co-founder,,,,Bengaluru,,,,https://porter.in
+porter,Vikas Choudhary,Co-founder,,,,Bengaluru,,,,https://porter.in
+postman,Abhinav Asthana,Co-founder & CEO,BITS Pilani,,,Bengaluru,,,,https://www.postman.com
+postman,Ankit Sobti,Co-founder & CTO,,,,Bengaluru,,,,https://www.postman.com
+postman,Abhijit Kane,Co-founder,,,,Bengaluru,,,,https://www.postman.com
+freshworks,Girish Mathrubootham,Co-founder,SASTRA University,,,Chennai,,,,https://www.freshworks.com
+freshworks,Shan Krishnasamy,Co-founder,NIT Tiruchirappalli,,,Chennai,,,,https://www.freshworks.com
+chargebee,Krish Subramanian,Co-founder,University of Madras,,,Chennai,,,,https://www.chargebee.com
+chargebee,R. Rajaraman,Co-founder,Annamalai University,,,Chennai,,,,https://www.chargebee.com
+chargebee,KP Saravanan,Co-founder,,,,Chennai,,,,https://www.chargebee.com
+chargebee,Thiyagarajan T.,Co-founder,,,,Chennai,,,,https://www.chargebee.com
+darwinbox,Jayant Paleti,Co-founder,IIT Madras,,,Hyderabad,,,,https://darwinbox.com
+darwinbox,Chaitanya Peddi,Co-founder,BITS Pilani,,,Hyderabad,,,,https://darwinbox.com
+darwinbox,Rohit Chennamaneni,Co-founder,IIT Bombay,,,Hyderabad,,,,https://darwinbox.com
+whatfix,Khadim Batti,Co-founder,IIIT Bangalore,,,Bengaluru,,,,https://whatfix.com
+whatfix,Vara Kumar Namburu,Co-founder,NIT Warangal,,,Bengaluru,,,,https://whatfix.com
+leadsquared,Nilesh Patel,Co-founder,Delhi University,,,Bengaluru,,,,https://www.leadsquared.com
+leadsquared,Prashant Singh,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.leadsquared.com
+leadsquared,Sudhakar Gorti,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.leadsquared.com
+zerodha,Nithin Kamath,Co-founder,,,,Bengaluru,,,,https://zerodha.com
+zerodha,Nikhil Kamath,Co-founder,,,,Bengaluru,,,,https://zerodha.com
+razorpay,Harshil Mathur,Co-founder & CEO,IIT Roorkee,,,Bengaluru,,,,https://razorpay.com
+razorpay,Shashank Kumar,Co-founder & MD,IIT Roorkee,,,Bengaluru,,,,https://razorpay.com
+groww,Lalit Keshre,Co-founder,IIT Bombay,,,Bengaluru,,,,https://groww.in
+groww,Harsh Jain,Co-founder,IIT Delhi,,,Bengaluru,,,,https://groww.in
+groww,Neeraj Singh,Co-founder,ITM Gwalior,,,Bengaluru,,,,https://groww.in
+groww,Ishan Bansal,Co-founder,,,,Bengaluru,,,,https://groww.in
+cashfree,Akash Sinha,Co-founder,IIIT Hyderabad,,,Bengaluru,,,,https://www.cashfree.com
+cashfree,Reeju Datta,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://www.cashfree.com
+khatabook,Ravish Naresh,Co-founder,IIT Bombay,,,Bengaluru,,,,https://khatabook.com
+khatabook,Jaideep Poonia,Co-founder,,,,Bengaluru,,,,https://khatabook.com
+khatabook,Dhanesh Kumar,Co-founder,,,,Bengaluru,,,,https://khatabook.com
+khatabook,Ashish Sonone,Co-founder,,,,Bengaluru,,,,https://khatabook.com
+cred,Kunal Shah,Founder,Wilson College Mumbai,,,Bengaluru,,,,https://cred.club
+ather-energy,Tarun Mehta,Co-founder,IIT Madras,,,Bengaluru,,,,https://www.atherenergy.com
+ather-energy,Swapnil Jain,Co-founder,IIT Madras,,,Bengaluru,,,,https://www.atherenergy.com
+yulu,Amit Gupta,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://www.yulu.bike
+yulu,R.K. Misra,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://www.yulu.bike
+yulu,Naveen Dachuri,Co-founder,,,,Bengaluru,,,,https://www.yulu.bike
+yulu,Hemant Gupta,Co-founder,,,,Bengaluru,,,,https://www.yulu.bike
+euler-motors,Saurav Kumar,Founder,DTU Delhi,,,New Delhi,,,,https://www.eulermotors.com
+log9-materials,Akshay Singhal,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://www.log9materials.com
+log9-materials,Kartik Hajela,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://www.log9materials.com
+log9-materials,Pankaj Sharma,Co-founder,,,,Bengaluru,,,,https://www.log9materials.com
+ninjacart,Thirukumaran Nagarajan,Co-founder,IIM Kozhikode,,,Bengaluru,,,,https://ninjacart.com
+ninjacart,Kartheeswaran K.K.,Co-founder,,,,Bengaluru,,,,https://ninjacart.com
+ninjacart,Sharath Loganathan,Co-founder,IIM Indore,,,Bengaluru,,,,https://ninjacart.com
+ninjacart,Vasudevan Chinnathambi,Co-founder,,,,Bengaluru,,,,https://ninjacart.com
+tata-1mg,Prashant Tandon,Co-founder,IIT Delhi,,,Gurugram,,,,https://www.1mg.com
+tata-1mg,Gaurav Agarwal,Co-founder,IIT Delhi,,,Gurugram,,,,https://www.1mg.com
+tata-1mg,Vikas Chauhan,Co-founder,,,,Gurugram,,,,https://www.1mg.com
+healthifyme,Tushar Vashisht,Co-founder,University of Pennsylvania,,,Bengaluru,,,,https://www.healthifyme.com
+healthifyme,Mathew Cherian,Co-founder,,,,Bengaluru,,,,https://www.healthifyme.com
+healthifyme,Sachin Shenoy,Co-founder,,,,Bengaluru,,,,https://www.healthifyme.com
+orange-health,Dhruv Gupta,Co-founder,University of Michigan,,,Bengaluru,,,,https://www.orangehealth.in
+orange-health,Tarun Bhambra,Co-founder,,,,Bengaluru,,,,https://www.orangehealth.in
+mfine,Prasad Kompalli,Co-founder,,,,Bengaluru,,,,https://www.mfine.co
+mfine,Ashutosh Lawania,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://www.mfine.co
+mfine,Ajit Narayanan,Co-founder,,,,Bengaluru,,,,https://www.mfine.co
+mfine,Arjun Choudhary,Co-founder,,,,Bengaluru,,,,https://www.mfine.co
+shiprocket,Saahil Goel,Co-founder,IIT Delhi,,,New Delhi,,,,https://www.shiprocket.in
+shiprocket,Gautam Kapoor,Co-founder,FMS Delhi,,,New Delhi,,,,https://www.shiprocket.in
+shiprocket,Vishesh Khurana,Co-founder,,,,New Delhi,,,,https://www.shiprocket.in
+shiprocket,Akshay Ghulati,Co-founder,,,,New Delhi,,,,https://www.shiprocket.in
+shadowfax,Abhishek Bansal,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.shadowfax.in
+shadowfax,Vaibhav Khandelwal,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.shadowfax.in
+locus,Nishith Rastogi,Co-founder,BITS Pilani,,,Bengaluru,,,,https://locus.sh
+locus,Geet Garg,Co-founder,BITS Pilani,,,Bengaluru,,,,https://locus.sh
+atlan,Prukalpa Sankar,Co-founder,BITS Pilani,,,New Delhi,,,,https://atlan.com
+atlan,Varun Banka,Co-founder,BITS Pilani,,,New Delhi,,,,https://atlan.com
+rocketlane,Srikrishnan Ganesan,Co-founder,IIM Bangalore,,,Chennai,,,,https://www.rocketlane.com
+rocketlane,Vignesh Girishankar,Co-founder,,,,Chennai,,,,https://www.rocketlane.com
+rocketlane,Deepak Bala,Co-founder,BITS Pilani,,,Chennai,,,,https://www.rocketlane.com
+meesho,Vidit Aatrey,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.meesho.com
+meesho,Sanjeev Barnwal,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.meesho.com
+zepto,Aadit Palicha,Co-founder,,,,Bengaluru,,,,https://www.zepto.com
+zepto,Kaivalya Vohra,Co-founder,,,,Bengaluru,,,,https://www.zepto.com
+swiggy,Sriharsha Majety,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.swiggy.com
+swiggy,Nandan Reddy,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.swiggy.com
+swiggy,Rahul Jaimini,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://www.swiggy.com
+urban-company,Abhiraj Singh Bhal,Co-founder,IIT Kanpur,,,Gurugram,,,,https://www.urbancompany.com
+urban-company,Varun Khaitan,Co-founder,IIT Kanpur,,,Gurugram,,,,https://www.urbancompany.com
+urban-company,Raghav Chandra,Co-founder,IIT Delhi,,,Gurugram,,,,https://www.urbancompany.com
+lenskart,Peyush Bansal,Co-founder,McGill University,,,Gurugram,,,,https://www.lenskart.com
+lenskart,Amit Chaudhary,Co-founder,BITS Pilani,,,Gurugram,,,,https://www.lenskart.com
+lenskart,Neha Bansal,Co-founder,,,,Gurugram,,,,https://www.lenskart.com
+boat,Aman Gupta,Co-founder,Delhi University,,,New Delhi,,,,https://www.boat-lifestyle.com
+boat,Sameer Mehta,Co-founder,University of Mumbai,,,New Delhi,,,,https://www.boat-lifestyle.com
+hevo-data,Manish Jethani,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://hevodata.com
+hevo-data,Sourabh Agarwal,Co-founder,,,,Bengaluru,,,,https://hevodata.com
+facilio,Prabhu Ramachandran,Co-founder,,,,Chennai,,,,https://facilio.com
+facilio,Rajavel Subramanian,Co-founder,,,,Chennai,,,,https://facilio.com
+facilio,Yogendra Babu,Co-founder,,,,Chennai,,,,https://facilio.com
+testsigma,Rukmangada Kandyala,Co-founder,,,,Bengaluru,,,,https://testsigma.com
+testsigma,Pratheep Velicherla,Co-founder,,,,Bengaluru,,,,https://testsigma.com
+zluri,Ritish Reddy,Co-founder,,,,Bengaluru,,,,https://www.zluri.com
+zluri,Chaithanya Yambari,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.zluri.com
+zluri,Sethu Meenakshisundaram,Co-founder,,,,Bengaluru,,,,https://www.zluri.com
+fyle,Yashwanth Madhusudan,Co-founder,,,,Bengaluru,,,,https://www.fylehq.com
+fyle,Sivaramakrishnan Narayanan,Co-founder,,,,Bengaluru,,,,https://www.fylehq.com
+superops,Arvind Parthiban,Co-founder,,,,Chennai,,,,https://superops.com
+superops,Jayakumar Karumbasalam,Co-founder,,,,Chennai,,,,https://superops.com
+krutrim,Bhavish Aggarwal,Founder,IIT Bombay,,,Bengaluru,,,,https://www.olakrutrim.com
+neysa,Sharad Sanghi,Co-founder,IIT Bombay,,,Mumbai,,,,https://neysa.ai
+neysa,Anindya Das,Co-founder,,,,Mumbai,,,,https://neysa.ai
+smallest-ai,Sudarshan Kamath,Co-founder,,,,Pune,,,,https://smallest.ai
+smallest-ai,Akshat Mandloi,Co-founder,,,,Pune,,,,https://smallest.ai
+kombai,Dipanjan Dey,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://kombai.com
+kombai,Abhijit Bhole,Co-founder,,,,Bengaluru,,,,https://kombai.com
+emergent,Mukund Jha,Co-founder,MNNIT Allahabad,,,Bengaluru,,,,https://emergent.sh
+emergent,Madhav Jha,Co-founder,Penn State University,,,Bengaluru,,,,https://emergent.sh
+e2e-networks,Tarun Dua,Co-founder,NIT Kurukshetra,,,New Delhi,,,,https://www.e2enetworks.com
+e2e-networks,Srishti Baweja,Co-founder,SRCC Delhi University,,,New Delhi,,,,https://www.e2enetworks.com
+kodo,Deepti Sanghi,Co-founder,,,,Mumbai,,,,https://kodo.in
+kodo,Gaurav Thapa,Co-founder,,,,Mumbai,,,,https://kodo.in
+dukaan,Suumit Shah,Co-founder,,,,Bengaluru,,,,https://mydukaan.io
+dukaan,Subhash Choudhary,Co-founder,IIT Bombay,,,Bengaluru,,,,https://mydukaan.io
+jar,Nishchay AG,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://www.myjar.app
+jar,Misbah Ashraf,Co-founder,,,,Bengaluru,,,,https://www.myjar.app
+famapp,Kush Taneja,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://www.famapp.in
+famapp,Sambhav Jain,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://www.famapp.in
+jupiter,Jitendra Gupta,Founder,Sydenham College Mumbai,,,Mumbai,,,,https://jupiter.money
+fi-money,Sujith Narayanan,Co-founder,,Google,,Bengaluru,,,,https://fi.money
+fi-money,Sumit Gwalani,Co-founder,,Google,,Bengaluru,,,,https://fi.money
+murf-ai,Ankur Edkie,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://murf.ai
+murf-ai,Sneha Roy,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://murf.ai
+murf-ai,Divyanshu Pandey,Co-founder,,,,Bengaluru,,,,https://murf.ai
+yellow-ai,Raghu Ravinutala,Co-founder,NIT Warangal,,,Bengaluru,,,,https://yellow.ai
+yellow-ai,Jaya Kishore Reddy Gollareddy,Co-founder,,,,Bengaluru,,,,https://yellow.ai
+yellow-ai,Rashid Khan,Co-founder,,,,Bengaluru,,,,https://yellow.ai
+gnani-ai,Ganesh Gopalan,Co-founder,,,,Bengaluru,,,,https://gnani.ai
+gnani-ai,Ananth Nagaraj,Co-founder,,,,Bengaluru,,,,https://gnani.ai
+observe-ai,Swapnil Jain,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.observe.ai
+observe-ai,Akash Singh,Co-founder,,,,Bengaluru,,,,https://www.observe.ai
+observe-ai,Sharath Keshava Narayana,Co-founder,,,,Bengaluru,,,,https://www.observe.ai
+observe-ai,Jithendra Vepa,Co-founder,IISc Bengaluru,,,Bengaluru,,,,https://www.observe.ai
+devrev,Dheeraj Pandey,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://devrev.ai
+devrev,Manoj Agarwal,Co-founder,,,,Bengaluru,,,,https://devrev.ai
+entropik,Ranjan Kumar,Co-founder,,,,Bengaluru,,,,https://www.entropik.io
+entropik,Lava Kumar,Co-founder,,,,Bengaluru,,,,https://www.entropik.io
+scaler,Anshuman Singh,Co-founder,IIIT Hyderabad,,,Bengaluru,,,,https://www.scaler.com
+scaler,Abhimanyu Saxena,Co-founder,IIIT Hyderabad,,,Bengaluru,,,,https://www.scaler.com
+guvi,Arun Prakash M.,Co-founder,,,,Chennai,,,,https://www.guvi.in
+guvi,Sridevi Arun Prakash,Co-founder,,,,Chennai,,,,https://www.guvi.in
+guvi,S.P. Balamurugan,Co-founder,,,,Chennai,,,,https://www.guvi.in
+tophire,Sameer Parwani,Co-founder,,,,Mumbai,,,,https://tophire.co
+tophire,Siddharth Gopinathan,Co-founder,,,,Mumbai,,,,https://tophire.co
+springverify,Kartik Mandaville,Founder,Carnegie Mellon University,,,Bengaluru,,,,https://www.springverify.com
+plum,Abhishek Poddar,Co-founder,,,,Bengaluru,,,,https://www.plumhq.com
+plum,Saurabh Arora,Co-founder,,,,Bengaluru,,,,https://www.plumhq.com
+smallcase,Vasanth Kamath,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://smallcase.com
+smallcase,Anugrah Shrivastava,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://smallcase.com
+smallcase,Rohan Gupta,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://smallcase.com
+open-money,Anish Achuthan,Co-founder,,,,Bengaluru,,,,https://open.money
+open-money,Mabel Chacko,Co-founder,,,,Bengaluru,,,,https://open.money
+open-money,Ajeesh Achuthan,Co-founder,,,,Bengaluru,,,,https://open.money
+open-money,Deena Jacob,Co-founder,,,,Bengaluru,,,,https://open.money
+hyperverge,Kedar Kulkarni,Co-founder,IIT Madras,,,Bengaluru,,,,https://hyperverge.co
+hyperverge,Vignesh Krishnakumar,Co-founder,IIT Madras,,,Bengaluru,,,,https://hyperverge.co
+hyperverge,Kishore Natarajan,Co-founder,IIT Madras,,,Bengaluru,,,,https://hyperverge.co
+bureau,Ranjan R Reddy,Founder,Stanford University,,,Mumbai,,,,https://bureau.id
+gokwik,Chirag Taneja,Co-founder,MICA,,,New Delhi,,,,https://www.gokwik.co
+gokwik,Vivek Bajpai,Co-founder,,,,New Delhi,,,,https://www.gokwik.co
+gokwik,Ankush Talwar,Co-founder,,,,New Delhi,,,,https://www.gokwik.co
+pixxel,Awais Ahmed,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.pixxel.space
+pixxel,Kshitij Khandelwal,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.pixxel.space
+agnikul-cosmos,Srinath Ravichandran,Co-founder,IIT Madras,,,Chennai,,,,https://agnikul.in
+agnikul-cosmos,Moin SPM,Co-founder,,,,Chennai,,,,https://agnikul.in
+skyroot-aerospace,Pawan Kumar Chandana,Co-founder,IIT Kharagpur,,,Hyderabad,,,,https://www.skyroot.in
+skyroot-aerospace,Naga Bharath Daka,Co-founder,,,,Hyderabad,,,,https://www.skyroot.in
+ideaforge,Ankit Mehta,Co-founder,IIT Bombay,,,Navi Mumbai,,,,https://ideaforgetech.com
+ideaforge,Rahul Singh,Co-founder,IIT Bombay,,,Navi Mumbai,,,,https://ideaforgetech.com
+ideaforge,Ashish Bhat,Co-founder,IIT Bombay,,,Navi Mumbai,,,,https://ideaforgetech.com
+ideaforge,Vipul Joshi,Co-founder,IIT Bombay,,,Navi Mumbai,,,,https://ideaforgetech.com
+100ms,Kshitij Gupta,Co-founder,IIT Bombay,,,Bengaluru,,,,https://www.100ms.live
+100ms,Aniket Behera,Co-founder,,,,Bengaluru,,,,https://www.100ms.live
+100ms,Sarvesh Dwivedi,Co-founder,,,,Bengaluru,,,,https://www.100ms.live
+dyte,Abhishek Kankani,Co-founder,,,,Bengaluru,,,,https://dyte.io
+dyte,Palash Golecha,Co-founder,,,,Bengaluru,,,,https://dyte.io
+dyte,Kushagra Vaish,Co-founder,,,,Bengaluru,,,,https://dyte.io
+dozee,Mudit Dandwate,Co-founder,IIT Bombay,,,Bengaluru,,,,https://www.dozee.health
+dozee,Gaurav Parchani,Co-founder,IIT Indore,,,Bengaluru,,,,https://www.dozee.health
+niramai,Geetha Manjunath,Co-founder,IISc Bengaluru,,,Bengaluru,,,,https://niramai.com
+niramai,Nidhi Mathur,Co-founder,NIT Surat,,,Bengaluru,,,,https://niramai.com
+sigtuple,Tathagato Rai Dastidar,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://sigtuple.com
+sigtuple,Rohit Kumar Pandey,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://sigtuple.com
+sigtuple,Apurv Anand,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://sigtuple.com
+sigtuple,Pranat Bhadani,Co-founder,IIT Bombay,,,Bengaluru,,,,https://sigtuple.com
+loop-health,Mayank Kale,Co-founder,UIUC,,,Pune,,,,https://www.loophealth.com
+loop-health,Ryan Singh,Co-founder,BITS Pilani,,,Pune,,,,https://www.loophealth.com
+loop-health,Amrit Singh,Co-founder,BITS Pilani,,,Pune,,,,https://www.loophealth.com
+even,Mayank Banerjee,Co-founder,University of Warwick,,,Bengaluru,,,,https://even.in
+even,Matilde Giglio,Co-founder,,,,Bengaluru,,,,https://even.in
+even,Alessandro Ialongo,Co-founder,,,,Bengaluru,,,,https://even.in
+tricog,Charit Bhograj,Co-founder,BMCRI Bengaluru,,,Bengaluru,,,,https://tricog.com
+tricog,Zainul Charbiwala,Co-founder,UCLA,,,Bengaluru,,,,https://tricog.com
+tricog,Abhinav Gujjar,Co-founder,PES College of Engineering,,,Bengaluru,,,,https://tricog.com
+keka,Vijay Yalamanchili,Founder,JNTU Hyderabad,,,Hyderabad,,,,https://www.keka.com
+exotel,Shivakumar Ganesan,Co-founder,College of Engineering Guindy,,,Bengaluru,,,,https://exotel.com
+exotel,Ishwar Sridharan,Co-founder,,,,Bengaluru,,,,https://exotel.com
+exotel,Siddharth Ramesh,Co-founder,,,,Bengaluru,,,,https://exotel.com
+moengage,Raviteja Dodda,Co-founder,IIT Madras,,,Bengaluru,,,,https://www.moengage.com
+moengage,Yashwanth Kumar,Co-founder,,,,Bengaluru,,,,https://www.moengage.com
+clevertap,Sunil Thomas,Co-founder,,,,Mumbai,,,,https://clevertap.com
+clevertap,Anand Jain,Co-founder,,,,Mumbai,,,,https://clevertap.com
+clevertap,Suresh Kondamudi,Co-founder,,,,Mumbai,,,,https://clevertap.com
+vymo,Yamini Bhat,Co-founder,BITS Pilani,,,Bengaluru,,,,https://vymo.com
+vymo,Venkat Malladi,Co-founder,,,,Bengaluru,,,,https://vymo.com
+gupshup,Beerud Sheth,Co-founder,IIT Bombay,,,Mumbai,,,,https://www.gupshup.io
+gupshup,Rakesh Mathur,Co-founder,,,,Mumbai,,,,https://www.gupshup.io
+waycool,Karthik Jayaraman,Co-founder,Anna University,,,Chennai,,,,https://waycool.in
+waycool,Sanjay Venkat Dasari,Co-founder,Babson College,,,Chennai,,,,https://waycool.in
+agrostar,Shardul Sheth,Co-founder,NMIMS Mumbai,,,Pune,,,,https://www.agrostar.in
+agrostar,Sitanshu Sheth,Co-founder,,,,Pune,,,,https://www.agrostar.in
+perfios,V.R. Govindarajan,Co-founder,NIT Tiruchirappalli,,,Bengaluru,,,,https://perfios.ai
+perfios,Debasish Chakraborty,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://perfios.ai
+m2p-fintech,Madhusudanan Rangarajan,Co-founder,University of Madras,,,Chennai,,,,https://m2pfintech.com
+m2p-fintech,Muthukumar Ayyakkannu,Co-founder,,,,Chennai,,,,https://m2pfintech.com
+m2p-fintech,Prabhu Rangarajan,Co-founder,,,,Chennai,,,,https://m2pfintech.com
+yubi,Gaurav Kumar,Founder,IRMA Anand,,,Chennai,,,,https://www.go-yubi.com
+zeta,Bhavin Turakhia,Co-founder,Sydenham College Mumbai,,,Bengaluru,,,,https://www.zeta.tech
+zeta,Ramki Gaddipati,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://www.zeta.tech
+wingify,Paras Chopra,Co-founder,DTU Delhi,,,New Delhi,,,,https://wingify.com
+wingify,Sparsh Gupta,Co-founder,,,,New Delhi,,,,https://wingify.com
+amagi,Baskar Subramanian,Co-founder,GCT Coimbatore,,,Bengaluru,,,,https://www.amagi.com
+amagi,Srividhya Srinivasan,Co-founder,GCT Coimbatore,,,Bengaluru,,,,https://www.amagi.com
+amagi,Srinivasan KA,Co-founder,,,,Bengaluru,,,,https://www.amagi.com
+mindtickle,Krishna Depura,Co-founder,ISB Hyderabad,,,Pune,,,,https://www.mindtickle.com
+mindtickle,Deepak Diwakar,Co-founder,IIT Bombay,,,Pune,,,,https://www.mindtickle.com
+mindtickle,Nishant Mungali,Co-founder,,,,Pune,,,,https://www.mindtickle.com
+zoho,Sridhar Vembu,Co-founder,IIT Madras,,,Chennai,,,,https://www.zoho.com
+zoho,Tony Thomas,Co-founder,,,,Chennai,,,,https://www.zoho.com
+acko,Varun Dua,Co-founder,NMIMS Mumbai,,,Bengaluru,,,,https://www.acko.com
+acko,Ruchi Deepak,Co-founder,Delhi University,,,Bengaluru,,,,https://www.acko.com
+coinswitch,Ashish Singhal,Co-founder,NSIT Delhi,,,Bengaluru,,,,https://coinswitch.co
+coinswitch,Govind Soni,Co-founder,NSIT Delhi,,,Bengaluru,,,,https://coinswitch.co
+coinswitch,Vimal Sagar Tiwari,Co-founder,PEC Chandigarh,,,Bengaluru,,,,https://coinswitch.co
+rupifi,Anubhav Jain,Co-founder,IIT BHU Varanasi,,,Bengaluru,,,,https://www.rupifi.com
+rupifi,Ankit Singh,Co-founder,IIT BHU Varanasi,,,Bengaluru,,,,https://www.rupifi.com
+rupifi,Jawaid Iqbal,Co-founder,IIT Kharagpur,,,Bengaluru,,,,https://www.rupifi.com
+clueso,Akash Anand,Co-founder,IIT Madras,,,Bengaluru,,,,https://www.clueso.io
+clueso,Prajwal Prakash,Co-founder,IIT Madras,,,Bengaluru,,,,https://www.clueso.io
+clueso,Neel Balar,Co-founder,,,,Bengaluru,,,,https://www.clueso.io
+bolna-ai,Maitreya Wagh,Co-founder,IIT Delhi,,,Bengaluru,,,,https://www.bolna.ai
+bolna-ai,Prateek Sachan,Co-founder,,,,Bengaluru,,,,https://www.bolna.ai
+nanonets,Sarthak Jain,Co-founder,,,,Bengaluru,,,,https://nanonets.com
+nanonets,Prathamesh Juvatkar,Co-founder,IIT Gandhinagar,,,Bengaluru,,,,https://nanonets.com
+rocketium,Satej Sirur,Co-founder,,,,Bengaluru,,,,https://rocketium.ai
+rocketium,Anurag Dwivedi,Co-founder,,,,Bengaluru,,,,https://rocketium.ai
+skit-ai,Sourabh Gupta,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://skit.ai
+skit-ai,Akshay Deshraj,Co-founder,IIT Roorkee,,,Bengaluru,,,,https://skit.ai
+apna,Nirmit Parikh,Founder,Nirma University,,,Bengaluru,,,,https://apna.co
+kissflow,Suresh Sambandam,Founder,,,,Chennai,,,,https://kissflow.com
+okcredit,Harsh Pokharna,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://okcredit.in
+okcredit,Gaurav Kunwar,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://okcredit.in
+okcredit,Aditya Prasad,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://okcredit.in
+betterplace,Pravin Agarwala,Co-founder,VJTI Mumbai,,,Bengaluru,,,,https://www.betterplace.co.in
+betterplace,Saurabh Tandon,Co-founder,,,,Bengaluru,,,,https://www.betterplace.co.in
+unicommerce,Ankit Pruthi,Co-founder,IIT Delhi,,,Gurugram,,,,https://www.unicommerce.com
+unicommerce,Karun Singla,Co-founder,IIT Delhi,,,Gurugram,,,,https://www.unicommerce.com
+unicommerce,Vibhu Garg,Co-founder,IIT Delhi,,,Gurugram,,,,https://www.unicommerce.com
+shipway,Vikas Garg,Co-founder,,,,Gurugram,,,,https://www.shipway.com
+shipway,Gaurav Gupta,Co-founder,PEC Chandigarh,,,Gurugram,,,,https://www.shipway.com
+atomicwork,Vijay Rayapati,Co-founder,BITS Pilani,,,Bengaluru,,,,https://www.atomicwork.com
+atomicwork,Kiran Darisi,Co-founder,VRSEC Vijayawada,,,Bengaluru,,,,https://www.atomicwork.com
+atomicwork,Parsuram Vijayasankar,Co-founder,GCT Coimbatore,,,Bengaluru,,,,https://www.atomicwork.com
+spotdraft,Shashank Bijapur,Co-founder,Harvard Law School,,,Bengaluru,,,,https://www.spotdraft.com
+spotdraft,Madhav Bhagat,Co-founder,Carnegie Mellon University,,,Bengaluru,,,,https://www.spotdraft.com
+spotdraft,Rohith Salim,Co-founder,,,,Bengaluru,,,,https://www.spotdraft.com
+scrut-automation,Aayush Ghosh Choudhury,Co-founder,IIT Ropar,,,Bengaluru,,,,https://www.scrut.io
+scrut-automation,Jayesh Gadewar,Co-founder,VNIT Nagpur,,,Bengaluru,,,,https://www.scrut.io
+scrut-automation,Kush Kaushik,Co-founder,,,,Bengaluru,,,,https://www.scrut.io
+leena-ai,Adit Jain,Co-founder,IIT Delhi,,,Gurugram,,,,https://leena.ai
+leena-ai,Mayank Goyal,Co-founder,IIT Delhi,,,Gurugram,,,,https://leena.ai
+leena-ai,Anand Prajapati,Co-founder,IIT Delhi,,,Gurugram,,,,https://leena.ai
+toddle,Deepanshu Arora,Co-founder,IIT Kanpur,,,Bengaluru,,,,https://www.toddleapp.com
+toddle,Parita Parekh,Co-founder,Stanford University,,,Bengaluru,,,,https://www.toddleapp.com
+toddle,Gautam Arora,Co-founder,,,,Bengaluru,,,,https://www.toddleapp.com
+ultrahuman,Mohit Kumar,Co-founder,PES University,,,Bengaluru,,,,https://www.ultrahuman.com
+ultrahuman,Vatsal Singhal,Co-founder,PES University,,,Bengaluru,,,,https://www.ultrahuman.com
+battery-smart,Pulkit Khurana,Co-founder,IIT Kanpur,,,Gurugram,,,,https://www.batterysmart.in
+battery-smart,Siddharth Sikka,Co-founder,IIT Kanpur,,,Gurugram,,,,https://www.batterysmart.in
+exponent-energy,Arun Vinayak,Co-founder,IIT Madras,,,Bengaluru,,,,https://www.exponent.energy
+exponent-energy,Sanjay Byalal Jagannath,Co-founder,,,,Bengaluru,,,,https://www.exponent.energy
+eka-care,Vikalp Sahni,Co-founder,,,,Bengaluru,,,,https://www.eka.care
+eka-care,Deepak Tuli,Co-founder,,,,Bengaluru,,,,https://www.eka.care

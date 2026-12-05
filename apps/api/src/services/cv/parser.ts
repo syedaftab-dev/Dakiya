@@ -142,7 +142,7 @@ function splitSections(rawText: string): Record<string, string[]> {
       continue;
     }
     sections[current] ??= [];
-    sections[current].push(line);
+    sections[current]?.push(line);
   }
 
   return sections;

@@ -167,14 +167,22 @@ export function OnboardPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">Add your background</h1>
-          <p className="text-sm text-ink-muted">
-            Every claim Dakiya writes later must trace back to a verified chip on the right.
-          </p>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h1 className="font-serif text-3xl font-normal tracking-tight">Add your background</h1>
+            <p className="text-sm text-ink-muted mt-0.5">
+              Every claim Dakiya writes later must trace back to a verified chip on the right.
+            </p>
+          </div>
+          <span className="text-sm text-ink-muted tabular-nums">Step {step} of 3</span>
         </div>
-        <span className="text-sm text-ink-muted">Step {step} of 3</span>
+        <div className="h-1 bg-rule/70 rounded-chip overflow-hidden">
+          <div
+            className="h-full bg-stamp transition-all duration-300"
+            style={{ width: `${(step / 3) * 100}%` }}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -386,10 +394,13 @@ export function OnboardPage() {
               No facts extracted yet. Upload or paste your CV on the left to populate chips here.
             </p>
           ) : (
-            <div className="flex flex-wrap gap-2">
+            <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
               {editableFacts.map((fact, idx) => (
-                <div key={`${fact.kind}-${idx}`} className="fact-chip">
-                  <span className="text-xs text-ink-muted">{fact.kind}:</span>
+                <div
+                  key={`${fact.kind}-${idx}`}
+                  className="flex items-center gap-2 rounded-chip border border-rule bg-paper/70 px-2.5 py-1.5 text-sm transition-colors focus-within:border-stamp focus-within:bg-sheet"
+                >
+                  <span className="text-xs text-ink-muted w-16 shrink-0">{fact.kind}</span>
                   <input
                     aria-label={`${fact.kind} fact`}
                     value={fact.value}
@@ -398,16 +409,15 @@ export function OnboardPage() {
                       next[idx] = { ...fact, value: e.target.value };
                       setEditableFacts(next);
                     }}
-                    className="bg-transparent border-none text-sm text-ink focus:outline-none w-auto min-w-[60px]"
-                    style={{ width: `${Math.max(8, fact.value.length + 1)}ch` }}
+                    className="flex-1 min-w-0 bg-transparent border-none text-sm text-ink focus:outline-none"
                   />
-                  <span className="text-[11px] text-stamp">
+                  <span className="text-[11px] text-stamp shrink-0">
                     {fact.source === 'cv' ? 'CV' : 'You said'}
                   </span>
                   <button
                     type="button"
                     aria-label={`Remove ${fact.value}`}
-                    className="text-ink-muted hover:text-postmark ml-0.5 text-xs"
+                    className="text-ink-muted hover:text-postmark ml-0.5 text-sm leading-none px-1"
                     onClick={() =>
                       setEditableFacts(editableFacts.filter((_, i) => i !== idx))
                     }

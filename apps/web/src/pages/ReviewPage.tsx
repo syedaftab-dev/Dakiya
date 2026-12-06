@@ -297,13 +297,28 @@ export function ReviewPage() {
             <section className="sheet-panel p-4 space-y-2.5 text-sm">
               <h2 className="font-semibold">Follow-up cadence</h2>
               {current.followUps.map((fu) => (
-                <details key={fu.day} className="border-t border-rule pt-2 first:border-t-0 first:pt-0">
-                  <summary className="cursor-pointer text-xs font-medium text-stamp">
+                <details
+                  key={fu.day}
+                  className="border-t border-rule pt-2.5 first:border-t-0 first:pt-0"
+                >
+                  <summary className="cursor-pointer text-xs font-medium text-stamp hover:underline">
                     Day {fu.day} follow-up · {fu.subject}
                   </summary>
-                  <pre className="mt-2 text-xs text-ink-muted whitespace-pre-wrap font-serif leading-relaxed bg-paper p-2.5 rounded-chip border border-rule">
-                    {fu.body}
-                  </pre>
+                  <div className="mt-2 space-y-2">
+                    <div className="text-xs text-ink-muted whitespace-pre-wrap font-serif leading-relaxed bg-paper p-3 rounded-chip border border-rule">
+                      {fu.body}
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary text-xs py-1 px-2"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(`Subject: ${fu.subject}\n\n${fu.body}`);
+                        setFeedbackMsg(`Copied Day ${fu.day} follow-up.`);
+                      }}
+                    >
+                      Copy Day {fu.day} note
+                    </button>
+                  </div>
                 </details>
               ))}
             </section>

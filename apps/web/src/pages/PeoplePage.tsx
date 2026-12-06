@@ -14,6 +14,7 @@ export function PeoplePage() {
   const [city, setCity] = useState('all');
   const [hiring, setHiring] = useState<'all' | 'yes'>('all');
   const [q, setQ] = useState('');
+  const [visibleCount, setVisibleCount] = useState(25);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [progress, setProgress] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -61,6 +62,7 @@ export function PeoplePage() {
   });
 
   const data = peopleQuery.data;
+  const visibleItems = (data?.items ?? []).slice(0, visibleCount);
 
   const toggleSelection = (id: string) => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -181,12 +183,12 @@ export function PeoplePage() {
           <tbody>
             {data?.items.length === 0 && (
               <tr>
-                <td colSpan={8} className="py-8 text-center text-ink-muted">
+                <td colSpan={8} className="py-10 text-center text-ink-muted">
                   No founders match these filters. Loosen the city or sector filter.
                 </td>
               </tr>
             )}
-            {data?.items.map((person, index) => (
+            {visibleItems.map((person, index) => (
               <tr
                 key={person.id}
                 style={{ animationDelay: `${Math.min(index, 12) * 18}ms` }}
@@ -260,14 +262,29 @@ export function PeoplePage() {
         </table>
       </div>
 
+      {data && visibleItems.length < data.items.length && (
+        <div className="flex items-center justify-between text-xs text-ink-muted pt-1">
+          <span>
+            Showing {visibleItems.length} of {data.items.length} matching founders
+          </span>
+          <button
+            type="button"
+            className="btn-secondary text-xs py-1.5 px-3"
+            onClick={() => setVisibleCount((c) => c + 25)}
+          >
+            Show 25 more
+          </button>
+        </div>
+      )}
+
       {selectedFounderId && (
         <div
-          className="fixed inset-0 z-40 bg-ink/25 flex justify-end"
+          className="fixed inset-0 z-40 bg-ink/25 flex justify-end backdrop-fade"
           role="dialog"
           aria-modal="true"
           aria-label="Founder profile"
         >
-          <div className="bg-sheet border-l border-rule w-full max-w-lg h-full overflow-y-auto p-6 space-y-5">
+          <div className="bg-sheet border-l border-rule w-full max-w-lg h-full overflow-y-auto p-6 space-y-5 drawer-slide">
             <div className="flex items-start justify-between gap-3 border-b border-rule pb-4">
               <div>
                 <h2 className="text-xl font-semibold">
@@ -362,7 +379,7 @@ export function PeoplePage() {
                         </div>
                         <div className="h-1.5 bg-paper rounded-chip overflow-hidden">
                           <div
-                            className="h-full bg-stamp"
+                            className="h-full bg-stamp transition-all duration-300"
                             style={{ width: `${Math.round(val * 100)}%` }}
                           />
                         </div>

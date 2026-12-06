@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { PostmarkMark } from './PostmarkMark';
@@ -7,6 +7,7 @@ import { PostmarkMark } from './PostmarkMark';
 export function Layout({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const location = useLocation();
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [name, setName] = useState('');
@@ -59,8 +60,10 @@ export function Layout({ children }: { children: ReactNode }) {
   });
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-2.5 py-1.5 text-sm rounded-chip transition-colors ${
-      isActive ? 'text-ink font-semibold bg-paper' : 'text-ink-muted hover:text-ink'
+    `px-3 py-1.5 text-sm border-b-2 transition-colors ${
+      isActive
+        ? 'text-ink font-semibold border-stamp'
+        : 'text-ink-muted border-transparent hover:text-ink'
     }`;
 
   const user = meQuery.data?.user;
@@ -68,13 +71,13 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
       <header className="bg-sheet border-b border-rule sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-7">
             <Link to="/" className="flex items-center gap-2.5 text-ink no-underline">
               <PostmarkMark label="डा" tone="postmark" size={32} />
               <span className="font-semibold text-base tracking-tight">Dakiya</span>
             </Link>
-            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
+            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-2">
               <NavLink to="/onboard" className={navLinkClass}>
                 Background
               </NavLink>
@@ -135,16 +138,20 @@ export function Layout({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">{children}</main>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-10">
+        <div key={location.pathname} className="page-enter">
+          {children}
+        </div>
+      </main>
 
       {authModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-ink/30 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-ink/30 flex items-center justify-center p-4 backdrop-fade"
           role="dialog"
           aria-modal="true"
           aria-labelledby="auth-dialog-title"
         >
-          <div className="sheet-panel w-full max-w-md p-6">
+          <div className="sheet-panel w-full max-w-md p-6 modal-pop">
             <div className="flex items-center justify-between mb-4">
               <h2 id="auth-dialog-title" className="text-lg font-semibold">
                 {mode === 'login' ? 'Sign in to Dakiya' : 'Create your Dakiya account'}

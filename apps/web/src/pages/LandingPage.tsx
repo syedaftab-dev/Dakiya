@@ -23,18 +23,18 @@ export function LandingPage() {
   });
 
   return (
-    <div className="py-6 sm:py-10 space-y-10">
-      <section className="max-w-3xl space-y-4">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight">
+    <div className="py-4 sm:py-8 space-y-12">
+      <section className="max-w-3xl space-y-5">
+        <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-ink leading-[1.12]">
           Write to founders like you actually read their work.
         </h1>
-        <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
+        <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
           Dakiya reads your CV into editable facts, ranks verified Indian startup founders by
           genuine overlap, and drafts short letters where every personal claim traces back to a
           source. No invented achievements. No blind blasts.
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link to="/onboard" className="btn-primary no-underline">
             Start with your CV
           </Link>
@@ -59,7 +59,7 @@ export function LandingPage() {
         )}
       </section>
 
-      <section aria-label="Grounded review preview" className="sheet-panel p-5 sm:p-6">
+      <section aria-label="Grounded review preview" className="sheet-panel p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-rule">
           <p className="text-sm font-medium text-ink">
             Hover an underlined phrase in the letter to inspect the fact it came from
@@ -67,27 +67,29 @@ export function LandingPage() {
           <span className="text-xs text-ok font-medium">✓ 3 claims grounded · 0 unverified</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-6 items-start">
           <div className="md:col-span-5 space-y-3">
             <h2 className="text-sm font-semibold text-ink">Evidence</h2>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {DEMO_FACTS.map((fact) => {
                 const active = hoveredFact === fact.id;
                 return (
-                  <div
+                  <button
                     key={fact.id}
+                    type="button"
                     onMouseEnter={() => setHoveredFact(fact.id)}
-                    className={`fact-chip w-full justify-between cursor-pointer ${
+                    onClick={() => setHoveredFact(fact.id)}
+                    className={`fact-chip w-full justify-between text-left ${
                       active ? 'fact-chip-active' : ''
                     }`}
                   >
                     <span className="font-medium">{fact.label}</span>
-                    <span className="text-xs text-ink-muted">← {fact.source}</span>
-                  </div>
+                    <span className="text-xs text-ink-muted shrink-0">← {fact.source}</span>
+                  </button>
                 );
               })}
             </div>
-            <div className="pt-2 text-xs text-ink-muted space-y-1 border-t border-rule">
+            <div className="pt-3 text-xs text-ink-muted space-y-1.5 border-t border-rule">
               <p className="text-ok">✓ 68 words · 1 low-friction ask</p>
               <p className="text-postmark">
                 Any unsupported claim gets a red dotted underline and blocks approval.
@@ -97,12 +99,12 @@ export function LandingPage() {
 
           <div className="md:col-span-7">
             <div className="letter-sheet">
-              <p className="text-xs text-ink-muted mb-3 pb-2 border-b border-rule">
+              <p className="text-xs text-ink-muted mb-4 pb-2.5 border-b border-rule">
                 Subject: IIIT + Cutshort — Tessera-RAG
               </p>
               <div className="letter-prose text-base">
-                <p className="mb-3">Hi Nikunj,</p>
-                <p className="mb-3">
+                <p className="mb-3.5">Hi Nikunj,</p>
+                <p className="mb-3.5">
                   <span
                     className={`claim-grounded ${hoveredFact === 'college' ? 'claim-active' : ''}`}
                     onMouseEnter={() => setHoveredFact('college')}
@@ -118,7 +120,7 @@ export function LandingPage() {
                   </span>
                   .
                 </p>
-                <p className="mb-3">
+                <p className="mb-3.5">
                   <span
                     className={`claim-grounded ${hoveredFact === 'founder' ? 'claim-active' : ''}`}
                     onMouseEnter={() => setHoveredFact('founder')}

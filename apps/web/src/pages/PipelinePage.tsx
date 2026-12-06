@@ -57,23 +57,24 @@ export function PipelinePage() {
   const total = data?.items.length ?? 0;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-2">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Track outreach</h1>
-          <p className="text-sm text-ink-muted">
+          <h1 className="font-serif text-3xl font-normal tracking-tight">Track outreach</h1>
+          <p className="text-sm text-ink-muted mt-0.5">
             Dakiya never sends cold emails to founders automatically — mark letters as sent after
             you send them from your own mailbox.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3 text-xs text-ink-muted">
-          <span>Total: <strong className="text-ink">{total}</strong></span>
-          <span>Drafted: <strong className="text-ink">{counts.draft ?? 0}</strong></span>
-          <span>Test-sent: <strong className="text-ink">{counts.test_sent ?? 0}</strong></span>
-          <span>Sent: <strong className="text-ink">{counts.sent ?? 0}</strong></span>
-          <span>Replied: <strong className="text-ok">{counts.replied ?? 0}</strong></span>
-          <span>Calls: <strong className="text-ok">{counts.call_booked ?? 0}</strong></span>
+        <div className="sheet-panel px-4 py-2 flex flex-wrap items-center gap-4 text-xs text-ink-muted tabular-nums">
+          <span>Total <strong className="text-ink ml-1">{total}</strong></span>
+          <span className="text-rule">|</span>
+          <span>Drafted <strong className="text-ink ml-1">{counts.draft ?? 0}</strong></span>
+          <span>Test-sent <strong className="text-ink ml-1">{counts.test_sent ?? 0}</strong></span>
+          <span>Sent <strong className="text-ink ml-1">{counts.sent ?? 0}</strong></span>
+          <span>Replied <strong className="text-ok ml-1">{counts.replied ?? 0}</strong></span>
+          <span>Calls <strong className="text-ok ml-1">{counts.call_booked ?? 0}</strong></span>
         </div>
       </div>
 

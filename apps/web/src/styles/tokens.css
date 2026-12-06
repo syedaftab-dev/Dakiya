@@ -40,19 +40,82 @@ body {
   outline-offset: 2px;
 }
 
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.4;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.backdrop-fade {
+  animation: backdropFade 180ms ease both;
+}
+
+.modal-pop {
+  animation: modalPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.drawer-slide {
+  animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .btn-primary {
   background-color: var(--stamp);
   color: #ffffff;
   border-radius: 2px;
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1.05rem;
   font-weight: 500;
   font-size: 0.9375rem;
   border: 1px solid var(--stamp);
-  transition: background-color 120ms ease, opacity 120ms ease;
+  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: #184a70;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .btn-primary:disabled {
@@ -64,11 +127,11 @@ body {
   background-color: var(--sheet);
   color: var(--ink);
   border-radius: 2px;
-  padding: 0.5rem 0.9rem;
+  padding: 0.55rem 0.95rem;
   font-weight: 500;
   font-size: 0.9375rem;
   border: 1px solid var(--rule);
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -85,6 +148,7 @@ body {
   background-color: var(--sheet);
   border: 1px solid var(--rule);
   border-radius: 6px;
+  transition: border-color 150ms ease;
 }
 
 .fact-chip {
@@ -94,14 +158,29 @@ body {
   border-radius: 2px;
   border: 1px solid var(--rule);
   background: var(--paper);
-  padding: 0.25rem 0.55rem;
+  padding: 0.3rem 0.65rem;
   font-size: 0.875rem;
   color: var(--ink);
-  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .fact-chip-active {
   border-color: var(--stamp);
   background: #e9f1f7;
   box-shadow: 0 0 0 2px rgba(31, 92, 139, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .backdrop-fade,
+  .modal-pop,
+  .drawer-slide {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .sheet-panel,
+  .fact-chip {
+    transition: none;
+  }
 }

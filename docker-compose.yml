@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: dakiya_local_dev
       POSTGRES_DB: dakiya
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - dakiya_pg:/var/lib/postgresql/data
     healthcheck:

@@ -153,7 +153,7 @@ export interface PipelineResponse {
 }
 
 export const api = {
-  me: () => apiFetch<{ user: AuthUser }>('/api/auth/me'),
+  me: () => apiFetch<{ user: AuthUser | null }>('/api/auth/session'),
   login: (email: string, password: string) =>
     apiFetch<{ user: AuthUser }>('/api/auth/login', {
       method: 'POST',

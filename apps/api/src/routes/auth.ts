@@ -8,6 +8,7 @@ import {
   SESSION_COOKIE_NAME,
   signSessionToken,
   verifyPassword,
+  verifySessionToken,
   type AuthenticatedRequest,
 } from '../lib/auth.js';
 import { config } from '../config.js';
@@ -93,6 +94,21 @@ export function createAuthRouter(db = getDb()) {
 
   router.get('/me', requireAuth, (req: AuthenticatedRequest, res) => {
     return res.json({ user: req.user });
+  });
+
+  router.get('/session', (req, res) => {
+    const token = req.cookies?.[SESSION_COOKIE_NAME] as string | undefined;
+    const session = token ? verifySessionToken(token) : null;
+    if (!session) {
+      return res.json({ user: null });
+    }
+    return res.json({
+      user: {
+        id: session.userId,
+        email: session.email,
+        name: session.name,
+      },
+    });
   });
 
   return router;

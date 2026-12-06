@@ -1,0 +1,134 @@
+.glaze-hero {
+  --u: min(calc(100vw / 1536), calc(100vh / 864));
+  background: linear-gradient(180deg, #dbe3ee 0%, #eef2f8 62%, #f4f7fb 100%);
+}
+
+@media (max-width: 820px) {
+  .glaze-hero {
+    --u: calc(100vw / 390);
+  }
+}
+
+.glaze-cta {
+  background-color: var(--glaze-dark);
+  color: #fafafa;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glaze-cta:hover:not(:disabled) {
+  background-color: var(--glaze-dark-hover);
+  transform: scale(1.05);
+}
+
+.glaze-cta:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.glaze-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+}
+
+.glaze-timeline-panel {
+  background-color: var(--glaze-panel);
+  box-shadow:
+    0 calc(40 * var(--u)) calc(70 * var(--u)) rgba(40, 60, 110, 0.22),
+    0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(20, 30, 60, 0.18);
+}
+
+.glaze-squircle {
+  clip-path: url(#glaze-squircle-clip);
+  -webkit-clip-path: url(#glaze-squircle-clip);
+}
+
+.glaze-tile-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22.4%;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+/* Smooth tile interior motion loops (paused cleanly when timeline is paused) */
+@keyframes glazeFloatSlow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4%) scale(1.04);
+  }
+}
+
+@keyframes glazePulseSoft {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes glazeScanShift {
+  0% {
+    transform: translateX(-18%);
+  }
+  50% {
+    transform: translateX(18%);
+  }
+  100% {
+    transform: translateX(-18%);
+  }
+}
+
+@keyframes glazeRowsMarquee {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.tile-anim-float {
+  animation: glazeFloatSlow 3.6s ease-in-out infinite;
+}
+
+.tile-anim-pulse {
+  animation: glazePulseSoft 3.2s ease-in-out infinite;
+}
+
+.tile-anim-scan {
+  animation: glazeScanShift 3.8s ease-in-out infinite;
+}
+
+.tile-anim-rows {
+  animation: glazeRowsMarquee 3.4s ease-in-out infinite;
+}
+
+.timeline-paused .tile-anim-float,
+.timeline-paused .tile-anim-pulse,
+.timeline-paused .tile-anim-scan,
+.timeline-paused .tile-anim-rows {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glaze-cta {
+    transition: none;
+  }
+  .glaze-cta:hover:not(:disabled) {
+    transform: none;
+  }
+  .tile-anim-float,
+  .tile-anim-pulse,
+  .tile-anim-scan,
+  .tile-anim-rows {
+    animation: none;
+  }
+}

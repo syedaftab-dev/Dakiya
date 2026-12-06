@@ -12,10 +12,12 @@ test('main flow: signup -> upload CV -> confirm facts -> ranked people -> draft 
 
   // 1. Landing page & basic accessibility assertions
   await page.goto('/');
+  await page.waitForSelector('[data-testid="glaze-loader"]', { state: 'detached', timeout: 8000 });
   await expect(
     page.getByRole('heading', { name: 'Write to founders like you actually read their work.' })
   ).toBeVisible();
-  await page.screenshot({ path: path.join(SCREENS_DIR, '01-landing.png'), fullPage: true });
+  await page.waitForTimeout(2100);
+  await page.screenshot({ path: path.join(SCREENS_DIR, '01-landing.png'), fullPage: false });
 
   // 2. Sign up via modal
   await page.getByRole('button', { name: 'Sign in' }).click();

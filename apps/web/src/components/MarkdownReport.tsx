@@ -14,14 +14,14 @@ function renderInline(text: string): ReactNode[] {
       const code = tok.slice(1, -1);
       const toneClass =
         code === 'domain_ok'
-          ? 'text-ok border-ok/30 bg-ok/5'
+          ? 'text-ok bg-[#E3F4EB]'
           : code === 'invalid'
-            ? 'text-postmark border-postmark/30 bg-postmark/5'
-            : 'text-ink border-rule bg-paper';
+            ? 'text-[#9F2A1E] bg-[#FDECEA]'
+            : 'text-ink bg-paper border border-rule';
       return (
         <code
           key={i}
-          className={`px-1.5 py-0.5 text-[12px] font-mono rounded-chip border ${toneClass}`}
+          className={`px-2 py-0.5 text-[12px] font-mono rounded-full font-semibold ${toneClass}`}
         >
           {code}
         </code>
@@ -129,10 +129,10 @@ export function MarkdownReport({ markdown }: { markdown: string }) {
         i++;
       }
       blocks.push(
-        <div key={`tbl-${i}`} className="overflow-x-auto border border-rule rounded-chip">
+        <div key={`tbl-${i}`} className="overflow-x-auto border border-rule rounded-[12px]">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-rule bg-paper/70 text-ink-muted font-medium">
+              <tr className="border-b border-rule bg-paper text-ink-muted font-medium">
                 {headers.map((h, hi) => (
                   <th key={hi} className="py-2.5 px-3 whitespace-nowrap">
                     {h}
@@ -144,7 +144,7 @@ export function MarkdownReport({ markdown }: { markdown: string }) {
               {rows.map((row, ri) => (
                 <tr
                   key={ri}
-                  className="border-b border-rule last:border-b-0 hover:bg-paper/40 transition-colors"
+                  className="border-b border-[#EDF1F6] last:border-b-0 hover:bg-[#F8FAFC] transition-colors duration-200"
                 >
                   {row.map((cell, ci) => (
                     <td key={ci} className="py-2 px-3 text-ink align-top">

@@ -18,8 +18,13 @@ export default {
         serif: ['"Newsreader"', 'Georgia', 'serif'],
       },
       borderRadius: {
-        chip: '2px',
-        panel: '6px',
+        chip: '9999px',
+        input: '12px',
+        panel: '16px',
+        card: '16px',
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(14, 26, 43, 0.04), 0 10px 30px rgba(14, 26, 43, 0.06)',
       },
     },
   },

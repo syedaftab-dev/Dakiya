@@ -1,10 +1,10 @@
 .letter-sheet {
   background-color: var(--sheet);
   border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 2.25rem 2.5rem;
-  box-shadow: 0 1px 3px rgba(22, 34, 46, 0.04);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  border-radius: 16px;
+  padding: 2.5rem 3.25rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 @media (max-width: 640px) {
@@ -15,40 +15,51 @@
 
 .letter-prose {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.09375rem;
-  line-height: 1.65;
+  font-size: 1.1875rem;
+  line-height: 1.75;
   max-width: 62ch;
   color: var(--ink);
   white-space: pre-wrap;
 }
 
 .claim-grounded {
-  text-decoration: underline;
-  text-decoration-color: var(--stamp);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+  background-color: #E3EDFB;
+  border-radius: 5px;
+  padding: 1px 6px;
   cursor: pointer;
-  border-radius: 2px;
-  padding: 0 2px;
-  margin: 0 -2px;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .claim-grounded:hover,
 .claim-grounded.claim-active {
-  background-color: rgba(31, 92, 139, 0.11);
+  background-color: #D2E3FA;
+  box-shadow: 0 0 0 2px rgba(31, 95, 191, 0.2);
+}
+
+.claim-grounded sup {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--stamp);
+  margin-left: 2px;
 }
 
 .claim-ungrounded {
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--postmark);
-  text-decoration-thickness: 2px;
+  background-color: #FDECEA;
+  color: #9F2A1E;
+  border-radius: 5px;
+  padding: 1px 6px;
+  text-decoration: underline dotted #C0392B;
   text-underline-offset: 4px;
-  background-color: rgba(184, 53, 42, 0.08);
+  text-decoration-thickness: 1.5px;
   cursor: pointer;
-  border-radius: 2px;
-  padding: 0 2px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.claim-ungrounded:hover,
+.claim-ungrounded.claim-active {
+  background-color: #FADCD9;
+  box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.2);
 }
 
 @keyframes trayDrop {
@@ -71,7 +82,8 @@
     animation: none;
   }
   .letter-sheet,
-  .claim-grounded {
+  .claim-grounded,
+  .claim-ungrounded {
     transition: none;
   }
 }

@@ -11,7 +11,8 @@ const PATTERNS: Array<{ name: string; regex: RegExp }> = [
   { name: 'Postgres URL with non-local credentials', regex: /postgres(?:ql)?:\/\/[^:\s]+:[^@\s]+@(?!localhost|127\.0\.0\.1)[^\s]+/ },
 ];
 
-const tracked = execSync('git ls-files', { encoding: 'utf8' })
+const repoRoot = execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim();
+const tracked = execSync('git ls-files', { cwd: repoRoot, encoding: 'utf8' })
   .split(/\r?\n/)
   .map((f) => f.trim())
   .filter(Boolean);
@@ -21,7 +22,7 @@ const findings: Array<{ file: string; rule: string }> = [];
 for (const rel of tracked) {
   if (rel.endsWith('.png') || rel.endsWith('.jpg') || rel.endsWith('.woff2')) continue;
   if (rel === 'scripts/check-secrets.ts') continue;
-  const full = path.resolve(process.cwd(), rel);
+  const full = path.resolve(repoRoot, rel);
   if (!fs.existsSync(full)) continue;
   const content = fs.readFileSync(full, 'utf8');
   for (const p of PATTERNS) {

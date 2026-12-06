@@ -31,6 +31,8 @@ test('main flow: signup -> upload CV -> confirm facts -> ranked people -> draft 
   await page.getByRole('button', { name: 'Fill sample student CV' }).click();
   await page.getByRole('button', { name: /Parse CV/ }).click();
   await expect(page.getByText('What Dakiya read')).toBeVisible();
+  await expect(page.getByText(/Extracted \d+ facts/)).toBeVisible();
+  await page.waitForTimeout(260);
   await page.screenshot({ path: path.join(SCREENS_DIR, '02-onboard.png'), fullPage: true });
 
   await page.getByRole('button', { name: 'Confirm facts & rank founders →' }).click();

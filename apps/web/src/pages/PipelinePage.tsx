@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { DraftStatus } from '@dakiya/shared';
 import { api } from '../lib/api';
+import { Avatar, StartupBadge } from '../components/Avatar';
 
 const STATUS_OPTIONS: Array<{ value: DraftStatus; label: string }> = [
   { value: 'draft', label: 'Drafted' },
@@ -56,8 +57,8 @@ export function PipelinePage() {
 
   if (pipelineQuery.isError) {
     return (
-      <div className="sheet-panel max-w-xl mx-auto p-6 space-y-3">
-        <h1 className="text-xl font-semibold">Sign in to view your pipeline</h1>
+      <div className="sheet-panel max-w-xl mx-auto p-7 space-y-3">
+        <h1 className="text-xl font-bold text-ink">Sign in to view your pipeline</h1>
         <p className="text-sm text-ink-muted">
           Track drafted, test-sent, and manually sent founder letters in one place.
         </p>
@@ -70,64 +71,89 @@ export function PipelinePage() {
   const total = data?.items.length ?? 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-normal tracking-tight">Track outreach</h1>
-          <p className="text-sm text-ink-muted mt-0.5">
+          <h1 className="text-[30px] font-bold tracking-[-0.01em] text-ink">Track outreach</h1>
+          <p className="text-[15px] text-ink-muted mt-1">
             Dakiya never sends cold emails to founders automatically — mark letters as sent after
             you send them from your own mailbox.
           </p>
         </div>
 
-        <div className="sheet-panel px-4 py-2 flex flex-wrap items-center gap-4 text-xs text-ink-muted tabular-nums">
-          <span>Total <strong className="text-ink ml-1">{total}</strong></span>
+        <div className="sheet-panel px-5 py-3 flex flex-wrap items-center gap-4 text-xs text-ink-muted tabular-nums">
+          <span>
+            Total <strong className="text-ink ml-1">{total}</strong>
+          </span>
           <span className="text-rule">|</span>
-          <span>Drafted <strong className="text-ink ml-1">{counts.draft ?? 0}</strong></span>
-          <span>Test-sent <strong className="text-ink ml-1">{counts.test_sent ?? 0}</strong></span>
-          <span>Sent <strong className="text-ink ml-1">{counts.sent ?? 0}</strong></span>
-          <span>Replied <strong className="text-ok ml-1">{counts.replied ?? 0}</strong></span>
-          <span>Calls <strong className="text-ok ml-1">{counts.call_booked ?? 0}</strong></span>
+          <span>
+            Drafted <strong className="text-ink ml-1">{counts.draft ?? 0}</strong>
+          </span>
+          <span>
+            Test-sent <strong className="text-ink ml-1">{counts.test_sent ?? 0}</strong>
+          </span>
+          <span>
+            Sent <strong className="text-ink ml-1">{counts.sent ?? 0}</strong>
+          </span>
+          <span>
+            Replied <strong className="text-ok ml-1">{counts.replied ?? 0}</strong>
+          </span>
+          <span>
+            Calls <strong className="text-ok ml-1">{counts.call_booked ?? 0}</strong>
+          </span>
         </div>
       </div>
 
-      <div className="sheet-panel overflow-x-auto">
+      <div className="sheet-panel overflow-x-auto pt-2">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="border-b border-rule text-ink-muted font-medium">
-              <th className="py-2.5 px-3">Founder</th>
-              <th className="py-2.5 px-3">Startup</th>
-              <th className="py-2.5 px-3">Subject</th>
-              <th className="py-2.5 px-3">Status</th>
-              <th className="py-2.5 px-3">Next follow-up</th>
-              <th className="py-2.5 px-3">Note</th>
-              <th className="py-2.5 px-3 text-right">Quick action</th>
+            <tr className="text-ink-muted text-[13px] font-medium">
+              <th className="py-3 pl-5 pr-3">Founder</th>
+              <th className="py-3 px-3">Startup</th>
+              <th className="py-3 px-3">Subject</th>
+              <th className="py-3 px-3">Status</th>
+              <th className="py-3 px-3">Next follow-up</th>
+              <th className="py-3 px-3">Note</th>
+              <th className="py-3 pl-3 pr-5 text-right">Quick action</th>
             </tr>
           </thead>
           <tbody>
             {data?.items.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-ink-muted">
+                <td colSpan={7} className="py-12 text-center text-ink-muted border-t border-[#EDF1F6]">
                   No outreach rows yet.{' '}
-                  <Link to="/people" className="text-stamp hover:underline">
+                  <Link to="/people" className="text-stamp font-medium hover:underline">
                     Pick founders to draft
                   </Link>
                   .
                 </td>
               </tr>
             )}
-            {data?.items.map((row) => (
-              <tr key={row.draftId} className="border-b border-rule last:border-b-0">
-                <td className="py-3 px-3 font-medium">
-                  {row.founder.name}
-                  <div className="text-xs text-ink-muted font-normal">{row.founder.role}</div>
+            {data?.items.map((row, index) => (
+              <tr
+                key={row.draftId}
+                className="border-t border-[#EDF1F6] hover:bg-[#F8FAFC] transition-colors duration-200"
+              >
+                <td className="py-4 pl-5 pr-3">
+                  <div className="flex items-center gap-3">
+                    <Avatar name={row.founder.name} toneIndex={index} />
+                    <div>
+                      <div className="font-semibold text-ink">{row.founder.name}</div>
+                      <div className="text-xs text-ink-muted">{row.founder.role}</div>
+                    </div>
+                  </div>
                 </td>
-                <td className="py-3 px-3">
-                  {row.startup.name}
-                  <div className="text-xs text-ink-muted">{row.startup.hqCity}</div>
+                <td className="py-4 px-3">
+                  <div className="flex items-center gap-2">
+                    <StartupBadge name={row.startup.name} />
+                    <div>
+                      <div className="font-medium text-ink">{row.startup.name}</div>
+                      <div className="text-xs text-ink-muted">{row.startup.hqCity}</div>
+                    </div>
+                  </div>
                 </td>
-                <td className="py-3 px-3 max-w-xs truncate">{row.subject}</td>
-                <td className="py-3 px-3">
+                <td className="py-4 px-3 max-w-xs truncate text-ink">{row.subject}</td>
+                <td className="py-4 px-3">
                   <select
                     aria-label={`Status for ${row.founder.name}`}
                     value={row.status}
@@ -138,7 +164,7 @@ export function PipelinePage() {
                         note: notesById[row.draftId],
                       })
                     }
-                    className="border border-rule rounded-chip px-2 py-1 text-xs bg-sheet"
+                    className="input-field min-h-[38px] px-2.5 text-xs"
                   >
                     {STATUS_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -147,7 +173,7 @@ export function PipelinePage() {
                     ))}
                   </select>
                 </td>
-                <td className="py-3 px-3 text-xs text-ink-muted">
+                <td className="py-4 px-3 text-xs text-ink-muted">
                   <input
                     type="date"
                     aria-label={`Follow-up date for ${row.founder.name}`}
@@ -161,10 +187,10 @@ export function PipelinePage() {
                           : null,
                       })
                     }
-                    className="border border-rule rounded-chip px-2 py-1 text-xs bg-sheet"
+                    className="input-field min-h-[38px] px-2.5 text-xs"
                   />
                 </td>
-                <td className="py-3 px-3">
+                <td className="py-4 px-3">
                   <input
                     type="text"
                     aria-label={`Note for ${row.founder.name}`}
@@ -183,14 +209,14 @@ export function PipelinePage() {
                       }
                     }}
                     placeholder="Add note…"
-                    className="border border-rule rounded-chip px-2 py-1 text-xs bg-sheet w-36"
+                    className="input-field min-h-[38px] px-2.5 text-xs w-40"
                   />
                 </td>
-                <td className="py-3 px-3 text-right">
+                <td className="py-4 pl-3 pr-5 text-right whitespace-nowrap">
                   {row.status !== 'sent' && row.status !== 'replied' && row.status !== 'call_booked' ? (
                     <button
                       type="button"
-                      className="btn-secondary text-xs py-1 px-2.5"
+                      className="btn-secondary btn-sm"
                       onClick={() =>
                         updateStatusMutation.mutate({
                           draftId: row.draftId,
@@ -207,7 +233,7 @@ export function PipelinePage() {
                   ) : (
                     <Link
                       to={`/review?draft=${row.draftId}`}
-                      className="text-xs text-stamp hover:underline"
+                      className="text-sm font-medium text-stamp hover:underline"
                     >
                       Open letter
                     </Link>

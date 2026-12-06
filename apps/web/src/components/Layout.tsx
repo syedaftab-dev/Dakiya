@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
+import { Avatar } from './Avatar';
 import { PostmarkMark } from './PostmarkMark';
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -64,10 +65,10 @@ export function Layout({ children }: { children: ReactNode }) {
   });
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-1.5 text-sm border-b-2 transition-colors ${
+    `px-3.5 py-2 text-[14px] font-medium rounded-full no-underline transition-all duration-200 whitespace-nowrap ${
       isActive
-        ? 'text-ink font-semibold border-stamp'
-        : 'text-ink-muted border-transparent hover:text-ink'
+        ? 'bg-[#E6EDF8] text-stamp'
+        : 'text-ink-muted hover:bg-[#EDF1F6] hover:text-ink'
     }`;
 
   const user = meQuery.data?.user;
@@ -75,13 +76,13 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink">
       <header className="bg-sheet border-b border-rule sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-7">
-            <Link to="/" className="flex items-center gap-2.5 text-ink no-underline">
-              <PostmarkMark label="डा" tone="postmark" size={32} />
-              <span className="font-semibold text-base tracking-tight">Dakiya</span>
+        <div className="max-w-[1216px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-1">
+            <Link to="/" className="flex items-center gap-2.5 text-ink no-underline mr-5">
+              <PostmarkMark label="डा" tone="postmark" size={30} rotate={false} />
+              <span className="font-bold text-[18px] tracking-tight">Dakiya</span>
             </Link>
-            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-2">
+            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
               <NavLink to="/onboard" className={navLinkClass}>
                 Background
               </NavLink>
@@ -103,10 +104,15 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2.5">
             {user ? (
               <>
-                <span className="hidden sm:inline text-sm text-ink-muted">{user.name}</span>
+                <div className="flex items-center gap-2">
+                  <Avatar name={user.name} size="sm" toneIndex={0} />
+                  <span className="hidden sm:inline text-sm font-medium text-ink">
+                    {user.name}
+                  </span>
+                </div>
                 <button
                   type="button"
-                  className="btn-secondary text-sm py-1 px-2.5"
+                  className="btn-secondary btn-sm"
                   onClick={() => logoutMutation.mutate()}
                 >
                   Log out
@@ -116,7 +122,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <>
                 <button
                   type="button"
-                  className="btn-secondary text-sm py-1 px-2.5"
+                  className="btn-secondary btn-sm"
                   onClick={() => demoLoginMutation.mutate()}
                   disabled={demoLoginMutation.isPending}
                 >
@@ -124,7 +130,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 </button>
                 <button
                   type="button"
-                  className="btn-primary text-sm py-1 px-3"
+                  className="btn-primary btn-sm"
                   onClick={() => {
                     setMode('login');
                     setError(null);
@@ -137,16 +143,29 @@ export function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
         </div>
-        <nav aria-label="Mobile navigation" className="flex md:hidden border-t border-rule px-3 py-1.5 gap-1 overflow-x-auto">
-          <NavLink to="/onboard" className={navLinkClass}>Background</NavLink>
-          <NavLink to="/people" className={navLinkClass}>People</NavLink>
-          <NavLink to="/review" className={navLinkClass}>Review</NavLink>
-          <NavLink to="/pipeline" className={navLinkClass}>Pipeline</NavLink>
-          <NavLink to="/method" className={navLinkClass}>Method</NavLink>
+        <nav
+          aria-label="Mobile navigation"
+          className="flex md:hidden border-t border-[#EDF1F6] px-3 py-2 gap-1 overflow-x-auto bg-sheet"
+        >
+          <NavLink to="/onboard" className={navLinkClass}>
+            Background
+          </NavLink>
+          <NavLink to="/people" className={navLinkClass}>
+            People
+          </NavLink>
+          <NavLink to="/review" className={navLinkClass}>
+            Review
+          </NavLink>
+          <NavLink to="/pipeline" className={navLinkClass}>
+            Pipeline
+          </NavLink>
+          <NavLink to="/method" className={navLinkClass}>
+            Method
+          </NavLink>
         </nav>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-10">
+      <main className="flex-1 max-w-[1216px] w-full mx-auto px-4 sm:px-8 py-7 sm:py-9">
         <div key={location.pathname} className="page-enter">
           {children}
         </div>
@@ -159,14 +178,14 @@ export function Layout({ children }: { children: ReactNode }) {
           aria-modal="true"
           aria-labelledby="auth-dialog-title"
         >
-          <div className="sheet-panel w-full max-w-md p-6 modal-pop">
-            <div className="flex items-center justify-between mb-4">
-              <h2 id="auth-dialog-title" className="text-lg font-semibold">
+          <div className="sheet-panel w-full max-w-md p-6 sm:p-7 modal-pop">
+            <div className="flex items-center justify-between mb-5">
+              <h2 id="auth-dialog-title" className="text-lg font-semibold text-ink">
                 {mode === 'login' ? 'Sign in to Dakiya' : 'Create your Dakiya account'}
               </h2>
               <button
                 type="button"
-                className="text-sm text-ink-muted hover:text-ink"
+                className="text-sm font-medium text-ink-muted hover:text-ink transition-colors duration-200 px-2 py-1 rounded-full hover:bg-paper"
                 onClick={() => setAuthModalOpen(false)}
               >
                 Close
@@ -174,7 +193,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
 
             <form
-              className="space-y-3"
+              className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 authMutation.mutate();
@@ -182,7 +201,7 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               {mode === 'signup' && (
                 <div>
-                  <label className="block text-sm font-medium mb-1" htmlFor="auth-name">
+                  <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="auth-name">
                     Full name
                   </label>
                   <input
@@ -191,14 +210,14 @@ export function Layout({ children }: { children: ReactNode }) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-rule rounded-chip px-3 py-2 text-sm bg-sheet"
+                    className="input-field w-full"
                     placeholder="Aarav Sharma"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-sm font-medium mb-1" htmlFor="auth-email">
+                <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="auth-email">
                   Email (test-sends go here)
                 </label>
                 <input
@@ -207,13 +226,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full border border-rule rounded-chip px-3 py-2 text-sm bg-sheet"
+                  className="input-field w-full"
                   placeholder="you@college.edu"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1" htmlFor="auth-password">
+                <label className="block text-sm font-medium text-ink mb-1.5" htmlFor="auth-password">
                   Password
                 </label>
                 <input
@@ -223,17 +242,21 @@ export function Layout({ children }: { children: ReactNode }) {
                   minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full border border-rule rounded-chip px-3 py-2 text-sm bg-sheet"
+                  className="input-field w-full"
                   placeholder="At least 8 characters"
                 />
               </div>
 
-              {error && <p className="text-sm text-postmark">{error}</p>}
+              {error && (
+                <p className="text-sm font-medium text-[#9F2A1E] bg-[#FDECEA] rounded-[12px] px-3.5 py-2.5">
+                  {error}
+                </p>
+              )}
 
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex items-center justify-between pt-2 gap-3">
                 <button
                   type="button"
-                  className="text-sm text-stamp hover:underline"
+                  className="text-sm font-medium text-stamp hover:underline transition-colors duration-200"
                   onClick={() => {
                     setMode(mode === 'login' ? 'signup' : 'login');
                     setError(null);
@@ -251,11 +274,11 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
             </form>
 
-            <div className="mt-4 pt-4 border-t border-rule flex items-center justify-between text-xs text-ink-muted">
+            <div className="mt-5 pt-4 border-t border-[#EDF1F6] flex items-center justify-between text-xs text-ink-muted">
               <span>Want to explore pre-loaded data?</span>
               <button
                 type="button"
-                className="text-stamp font-medium hover:underline"
+                className="text-stamp font-semibold hover:underline transition-colors duration-200"
                 onClick={() => demoLoginMutation.mutate()}
               >
                 Use demo account

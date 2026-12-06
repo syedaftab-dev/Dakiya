@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
@@ -21,6 +21,10 @@ export function PeoplePage() {
 
   const meQuery = useQuery({ queryKey: ['auth', 'me'], queryFn: api.me, retry: false });
 
+  useEffect(() => {
+    setVisibleCount(25);
+  }, [sector, stage, city, hiring, q]);
+
   const peopleQuery = useQuery({
     queryKey: ['people', sector, stage, city, hiring, q],
     queryFn: () =>
@@ -30,7 +34,7 @@ export function PeoplePage() {
         city,
         hiring,
         q,
-        limit: '100',
+        limit: '400',
       }),
   });
 

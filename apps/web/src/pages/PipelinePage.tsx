@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { DraftStatus } from '@dakiya/shared';
@@ -23,6 +23,19 @@ export function PipelinePage() {
     queryKey: ['pipeline'],
     queryFn: api.getPipeline,
   });
+
+  useEffect(() => {
+    if (!pipelineQuery.data?.items) return;
+    setNotesById((prev) => {
+      const next = { ...prev };
+      for (const row of pipelineQuery.data.items) {
+        if (next[row.draftId] === undefined && row.latestNote) {
+          next[row.draftId] = row.latestNote;
+        }
+      }
+      return next;
+    });
+  }, [pipelineQuery.data]);
 
   const updateStatusMutation = useMutation({
     mutationFn: (vars: {
@@ -159,6 +172,16 @@ export function PipelinePage() {
                     onChange={(e) =>
                       setNotesById((prev) => ({ ...prev, [row.draftId]: e.target.value }))
                     }
+                    onBlur={() => {
+                      const val = (notesById[row.draftId] ?? '').trim();
+                      if (val && val !== (row.latestNote ?? '')) {
+                        updateStatusMutation.mutate({
+                          draftId: row.draftId,
+                          status: row.status,
+                          note: val,
+                        });
+                      }
+                    }}
                     placeholder="Add note…"
                     className="border border-rule rounded-chip px-2 py-1 text-xs bg-sheet w-36"
                   />
@@ -182,7 +205,10 @@ export function PipelinePage() {
                       Mark as sent
                     </button>
                   ) : (
-                    <Link to="/review" className="text-xs text-stamp hover:underline">
+                    <Link
+                      to={`/review?draft=${row.draftId}`}
+                      className="text-xs text-stamp hover:underline"
+                    >
                       Open letter
                     </Link>
                   )}

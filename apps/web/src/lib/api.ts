@@ -144,6 +144,7 @@ export interface PipelineResponse {
     draftId: string;
     status: DraftStatus;
     subject: string;
+    latestNote?: string;
     nextFollowUpAt: string | null;
     updatedAt: string;
     founder: { id: string; name: string; role: string };

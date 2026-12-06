@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ClaimEntry, DraftAsk, DraftTone } from '@dakiya/shared';
 import { api } from '../lib/api';
@@ -7,6 +7,8 @@ import { PostmarkMark } from '../components/PostmarkMark';
 
 export function ReviewPage() {
   const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const requestedDraftId = searchParams.get('draft');
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredClaim, setHoveredClaim] = useState<ClaimEntry | null>(null);
   const [hoveredFactId, setHoveredFactId] = useState<string | null>(null);
@@ -17,6 +19,7 @@ export function ReviewPage() {
   const [ask, setAsk] = useState<DraftAsk>('call');
   const [mobileTab, setMobileTab] = useState<'evidence' | 'letter'>('letter');
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
+  const [mailpitPreviewUrl, setMailpitPreviewUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const draftsQuery = useQuery({
@@ -25,6 +28,13 @@ export function ReviewPage() {
   });
 
   const items = draftsQuery.data?.items ?? [];
+
+  useEffect(() => {
+    if (!requestedDraftId || items.length === 0) return;
+    const idx = items.findIndex((item) => item.draft.id === requestedDraftId);
+    if (idx >= 0) setActiveIndex(idx);
+  }, [requestedDraftId, items.length]);
+
   const current = items[activeIndex] ?? items[0] ?? null;
 
   useEffect(() => {
@@ -35,6 +45,7 @@ export function ReviewPage() {
       setAsk(current.draft.ask);
       setHoveredClaim(null);
       setHoveredFactId(null);
+      setEditMode(false);
     }
   }, [current?.draft.id, current?.draft.updatedAt]);
 
@@ -84,12 +95,22 @@ export function ReviewPage() {
     mutationFn: () => api.testSendDraft(current!.draft.id),
     onSuccess: (res) => {
       setErrorMsg(null);
-      const preview = res.delivery.previewUrl ? ` Preview: ${res.delivery.previewUrl}` : '';
-      setFeedbackMsg(`Test email sent to your inbox (${res.delivery.accepted.join(', ')}).${preview}`);
+      if (res.delivery.mode === 'mailpit') {
+        setMailpitPreviewUrl(res.delivery.previewUrl ?? 'http://localhost:8025');
+        setFeedbackMsg(
+          `Test email captured in local Mailpit for ${res.delivery.accepted.join(', ')} (not sent to external Gmail/college mail unless real SMTP credentials are set in .env).`
+        );
+      } else {
+        setMailpitPreviewUrl(res.delivery.previewUrl ?? null);
+        setFeedbackMsg(`Test email sent to ${res.delivery.accepted.join(', ')}.`);
+      }
       queryClient.invalidateQueries({ queryKey: ['drafts'] });
       queryClient.invalidateQueries({ queryKey: ['pipeline'] });
     },
-    onError: (err) => setErrorMsg(err instanceof Error ? err.message : 'Test-send failed'),
+    onError: (err) => {
+      setMailpitPreviewUrl(null);
+      setErrorMsg(err instanceof Error ? err.message : 'Test-send failed');
+    },
   });
 
   // Keyboard shortcuts: A approve & next, J next, K prev
@@ -153,6 +174,7 @@ export function ReviewPage() {
   }
 
   const { draft, match, founder, startup, facts } = current;
+  const hasUnsavedChanges = subject !== draft.subject || body !== draft.body;
   const relevantFacts = facts.filter((f) =>
     draft.claims.some((c) => c.factIds.includes(f.id))
   );
@@ -192,7 +214,19 @@ export function ReviewPage() {
       </div>
 
       {feedbackMsg && (
-        <div className="sheet-panel px-4 py-2 text-sm text-ok border-ok/40">{feedbackMsg}</div>
+        <div className="sheet-panel px-4 py-2.5 text-sm text-ok border-ok/40 flex flex-wrap items-center justify-between gap-2">
+          <span>{feedbackMsg}</span>
+          {mailpitPreviewUrl && (
+            <a
+              href={mailpitPreviewUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-stamp font-medium hover:underline shrink-0"
+            >
+              Open Mailpit inbox ↗
+            </a>
+          )}
+        </div>
       )}
       {errorMsg && (
         <div className="sheet-panel px-4 py-2 text-sm text-postmark border-postmark/40">
@@ -466,8 +500,19 @@ export function ReviewPage() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                className="btn-secondary text-sm"
+                onClick={() => {
+                  navigator.clipboard?.writeText(`Subject: ${draft.subject}\n\n${draft.body}`);
+                  setMailpitPreviewUrl(null);
+                  setFeedbackMsg('Copied subject & letter to clipboard.');
+                }}
+              >
+                Copy email
+              </button>
+              <button
+                type="button"
                 className="btn-primary text-sm"
-                disabled={!draft.lint.ok || approveMutation.isPending}
+                disabled={!draft.lint.ok || hasUnsavedChanges || approveMutation.isPending}
                 onClick={() => approveMutation.mutate(false)}
               >
                 Approve
@@ -475,7 +520,7 @@ export function ReviewPage() {
               <button
                 type="button"
                 className="btn-secondary text-sm"
-                disabled={testSendMutation.isPending}
+                disabled={hasUnsavedChanges || testSendMutation.isPending}
                 onClick={() => testSendMutation.mutate()}
               >
                 {testSendMutation.isPending ? 'Sending test…' : 'Send test to me'}
@@ -483,13 +528,25 @@ export function ReviewPage() {
             </div>
           </div>
 
+          {hasUnsavedChanges && (
+            <p className="text-xs text-postmark px-1">
+              You have unsaved edits — click Save &amp; re-verify grounding before approving or
+              test-sending.
+            </p>
+          )}
+
           <div className="sheet-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 className="btn-secondary text-xs py-1 px-2"
                 disabled={activeIndex === 0}
-                onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
+                onClick={() => {
+                  setFeedbackMsg(null);
+                  setErrorMsg(null);
+                  setMailpitPreviewUrl(null);
+                  setActiveIndex((i) => Math.max(0, i - 1));
+                }}
               >
                 ← Prev (K)
               </button>
@@ -500,7 +557,12 @@ export function ReviewPage() {
                 type="button"
                 className="btn-secondary text-xs py-1 px-2"
                 disabled={activeIndex >= items.length - 1}
-                onClick={() => setActiveIndex((i) => Math.min(items.length - 1, i + 1))}
+                onClick={() => {
+                  setFeedbackMsg(null);
+                  setErrorMsg(null);
+                  setMailpitPreviewUrl(null);
+                  setActiveIndex((i) => Math.min(items.length - 1, i + 1));
+                }}
               >
                 Next (J) →
               </button>

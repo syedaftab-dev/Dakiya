@@ -24,6 +24,10 @@ export function Layout({ children }: { children: ReactNode }) {
   const logoutMutation = useMutation({
     mutationFn: api.logout,
     onSuccess: () => {
+      setMode('login');
+      setPassword('');
+      setError(null);
+      queryClient.removeQueries();
       queryClient.invalidateQueries();
       navigate('/');
     },
@@ -121,7 +125,11 @@ export function Layout({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   className="btn-primary text-sm py-1 px-3"
-                  onClick={() => setAuthModalOpen(true)}
+                  onClick={() => {
+                    setMode('login');
+                    setError(null);
+                    setAuthModalOpen(true);
+                  }}
                 >
                   Sign in
                 </button>

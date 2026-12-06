@@ -107,6 +107,9 @@ export function OnboardPage() {
 
   const saveAnswersMutation = useMutation({
     mutationFn: async () => {
+      if (editableFacts.length > 0) {
+        await api.patchFacts(editableFacts);
+      }
       const interests = interestsInput
         .split(',')
         .map((s) => s.trim())

@@ -75,7 +75,7 @@ const INDIAN_CITIES = [
 ];
 
 const COLLEGE_REGEX =
-  /\b((?:IIT|IIIT|NIT|BITS|VIT|SRM|DTU|NSUT|IIIT-DM|IISc|IIM|ISI|MIT|Manipal|DAIICT|COEP|VJTI|Jadavpur|Anna University|RVCE|PES|BMSCE|MSRIT|Ashoka|Plaksha|Thapar)[\w\s,&-]{0,45})/i;
+  /\b((?:IIIT-DM|IIITDM|IIT|IIIT|NIT|BITS|VIT|SRM|DTU|NSUT|IISc|IIM|ISI|Manipal|DAIICT|COEP|VJTI|Jadavpur|Anna University|RVCE|PES|BMSCE|MSRIT|Ashoka|Plaksha|Thapar)[A-Za-z0-9\s,&-]{0,42}?)(?=\s*(?:\||—|–|,?\s*(?:B\.?Tech|B\.?E\.?|M\.?Tech|M\.?S\.?|Dual|Computer|CSE|ECE|20\d{2}|CGPA|GPA)|\r|\n|$))/i;
 
 export function detectMagicFormat(buffer: Buffer): 'pdf' | 'zip' | 'text' | 'binary' {
   if (buffer.length >= 5 && buffer.subarray(0, 5).toString('ascii') === '%PDF-') {
@@ -165,9 +165,13 @@ function splitSections(rawText: string): Record<string, string[]> {
   const headings: Array<[string, RegExp]> = [
     ['education', /^(education|academics|academic background)\b[:\s-]*$/i],
     ['experience', /^(experience|work experience|internships|employment)\b[:\s-]*$/i],
-    ['projects', /^(projects|selected projects|key projects)\b[:\s-]*$/i],
+    ['projects', /^(projects|selected projects|key projects|personal projects)\b[:\s-]*$/i],
     ['skills', /^(skills|technical skills|tech stack|tools)\b[:\s-]*$/i],
     ['interests', /^(interests|domains|areas of interest)\b[:\s-]*$/i],
+    [
+      'other',
+      /^(summary|profile|achievements|certifications|publications|awards|coursework|relevant coursework|extracurricular|positions of responsibility|leadership)\b[:\s-]*$/i,
+    ],
   ];
 
   for (const line of lines) {
@@ -227,30 +231,43 @@ function extractSkills(rawText: string, skillLines: string[]): string[] {
   return Array.from(found).slice(0, 20);
 }
 
+const BULLET_VERB_START =
+  /^(?:built|created|designed|developed|established|implemented|integrated|optimized|reduced|increased|managed|led|engineered|deployed|configured|automated|architected|collaborated|maintained|tested|migrated|wrote|used)\b/i;
+
 function extractProjects(projectLines: string[]): ParsedCV['projects'] {
   const projects: ParsedCV['projects'] = [];
   for (const line of projectLines) {
+    const isBullet = /^[•*-]\s*/.test(line);
     const clean = line.replace(/^[•*-]\s*/, '').trim();
     if (!clean) continue;
     const urlMatch = clean.match(/https?:\/\/[^\s)>,]+/i);
     const url = urlMatch ? urlMatch[0].replace(/[.,;]+$/, '') : null;
 
-    // Heuristic: "ProjectName — description" or "ProjectName: description" or "ProjectName (Tech1, Tech2)"
+    if (isBullet && BULLET_VERB_START.test(clean)) {
+      if (projects.length > 0) {
+        const last = projects[projects.length - 1]!;
+        last.description = last.description ? `${last.description} ${clean}` : clean;
+        if (url && !last.url) last.url = url;
+      }
+      continue;
+    }
+
+    // Heuristic: "ProjectName — description" or "ProjectName: description"
     const sepMatch = clean.match(/^([A-Za-z0-9][A-Za-z0-9._\-\s]{1,40}?)(?:\s+[—–-]\s+|:\s+)(.+)$/);
-    if (sepMatch && sepMatch[1]) {
+    if (sepMatch && sepMatch[1] && !BULLET_VERB_START.test(sepMatch[1].trim())) {
       const name = sepMatch[1].trim();
       const desc = sepMatch[2]?.trim() ?? null;
       const tech = KNOWN_SKILLS.filter((s) =>
         clean.toLowerCase().includes(s.toLowerCase())
       ).slice(0, 6);
       projects.push({ name, description: desc, url, tech });
-    } else if (projects.length > 0 && (line.startsWith('-') || line.startsWith('•'))) {
+    } else if (projects.length > 0 && isBullet) {
       const last = projects[projects.length - 1];
       if (last) {
         last.description = last.description ? `${last.description} ${clean}` : clean;
         if (url && !last.url) last.url = url;
       }
-    } else if (clean.length <= 60) {
+    } else if (clean.length <= 50 && !BULLET_VERB_START.test(clean) && !/[.!?]$/.test(clean)) {
       projects.push({ name: clean, description: null, url, tech: [] });
     }
   }

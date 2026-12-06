@@ -113,9 +113,17 @@ function pickProofOfWork(ctx: GroundingContext): { label: string; line: string }
     : `I'm an engineer building with ${skills.join(', ') || 'TypeScript and backend systems'}`;
 
   if (project) {
+    const rawName = project.value.split('(')[0]?.trim() ?? 'project';
+    const isActionPhrase = /^(?:built|created|designed|developed|established|implemented|integrated|optimized)\b/i.test(
+      rawName
+    );
+    const label = rawName.split(/\s+/).length <= 4 && !isActionPhrase ? rawName : skills[0] ?? 'project';
+    const verbPhrase = isActionPhrase
+      ? `recently ${rawName.charAt(0).toLowerCase()}${rawName.slice(1)}`
+      : `recently built ${project.value}`;
     return {
-      label: project.value.split('(')[0]?.trim() ?? 'builder',
-      line: `${roleSummary}, and recently built ${project.value}.`,
+      label,
+      line: `${roleSummary}, and ${verbPhrase}.`,
     };
   }
 

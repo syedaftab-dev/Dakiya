@@ -55,11 +55,22 @@ export function createProfileRouter(db = getDb()) {
 
         if (req.file) {
           filename = req.file.originalname;
-          rawText = await extractTextFromFile(
-            req.file.buffer,
-            req.file.originalname,
-            req.file.mimetype
-          );
+          try {
+            rawText = await extractTextFromFile(
+              req.file.buffer,
+              req.file.originalname,
+              req.file.mimetype
+            );
+          } catch (extractErr) {
+            return res.status(400).json({
+              error: extractErr instanceof Error ? extractErr.message : 'Unable to read uploaded CV file.',
+            });
+          }
+          if (rawText.trim().length < 20) {
+            return res.status(400).json({
+              error: 'Uploaded file contained too little readable text. Paste CV text or upload a text-based PDF/DOCX/TXT.',
+            });
+          }
         } else if (typeof req.body?.rawText === 'string' && req.body.rawText.trim().length >= 20) {
           rawText = req.body.rawText.trim();
         } else {

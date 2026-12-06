@@ -13,7 +13,7 @@ export interface TestSendInput {
 export interface TestSendResult {
   messageId: string;
   accepted: string[];
-  mode: 'smtp' | 'ethereal_preview';
+  mode: 'smtp' | 'mailpit' | 'ethereal_preview';
   previewUrl?: string;
 }
 
@@ -42,11 +42,16 @@ export async function sendTestEmailToSelf(input: TestSendInput): Promise<TestSen
 
   const smtpHost = process.env.SMTP_HOST ?? config.smtp.host;
   const smtpPort = Number(process.env.SMTP_PORT ?? config.smtp.port);
+  const isLocalMailpit =
+    (smtpHost === 'localhost' || smtpHost === '127.0.0.1') && smtpPort === 1025;
 
   const transporter = nodemailer.createTransport({
     host: smtpHost,
     port: smtpPort,
     secure: config.smtp.secure,
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 8000,
     auth:
       config.smtp.user && config.smtp.pass
         ? { user: config.smtp.user, pass: config.smtp.pass }
@@ -64,8 +69,11 @@ export async function sendTestEmailToSelf(input: TestSendInput): Promise<TestSen
     return {
       messageId: info.messageId,
       accepted: info.accepted.map(String),
-      mode: 'smtp',
-      previewUrl: nodemailer.getTestMessageUrl(info) || undefined,
+      mode: isLocalMailpit ? 'mailpit' : 'smtp',
+      previewUrl:
+        (isLocalMailpit ? 'http://localhost:8025' : undefined) ||
+        nodemailer.getTestMessageUrl(info) ||
+        undefined,
     };
   } catch (err) {
     // If local Mailpit is not running, fall back to a free Ethereal test account in non-production

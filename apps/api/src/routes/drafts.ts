@@ -82,6 +82,22 @@ export function createDraftsRouter(db = getDb()) {
   router.get('/pipeline', requireAuth, async (req: AuthenticatedRequest, res, next) => {
     try {
       const items = await loadDraftBundle(req.user!.id, req.user!.name);
+      const draftIds = items.map((i) => i.draft.id);
+      const draftEvents =
+        draftIds.length > 0
+          ? await db
+              .select()
+              .from(events)
+              .where(inArray(events.draftId, draftIds))
+              .orderBy(desc(events.at))
+          : [];
+      const latestNoteByDraft = new Map<string, string>();
+      for (const ev of draftEvents) {
+        if (ev.note && !latestNoteByDraft.has(ev.draftId)) {
+          latestNoteByDraft.set(ev.draftId, ev.note);
+        }
+      }
+
       const counts = items.reduce<Record<string, number>>((acc, item) => {
         acc[item.draft.status] = (acc[item.draft.status] ?? 0) + 1;
         return acc;
@@ -92,6 +108,7 @@ export function createDraftsRouter(db = getDb()) {
           draftId: item.draft.id,
           status: item.draft.status,
           subject: item.draft.subject,
+          latestNote: latestNoteByDraft.get(item.draft.id) ?? '',
           nextFollowUpAt: item.draft.nextFollowUpAt,
           updatedAt: item.draft.updatedAt,
           founder: {
@@ -390,10 +407,15 @@ export function createDraftsRouter(db = getDb()) {
         startupName: found.startup.name,
       });
 
+      const nextStatus =
+        found.draft.status === 'draft' || found.draft.status === 'approved'
+          ? 'test_sent'
+          : found.draft.status;
+
       const [updated] = await db
         .update(drafts)
         .set({
-          status: 'test_sent',
+          status: nextStatus,
           updatedAt: new Date(),
         })
         .where(and(eq(drafts.id, found.draft.id)))

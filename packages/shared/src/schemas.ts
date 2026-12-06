@@ -168,5 +168,5 @@ export const PeopleFilterSchema = z.object({
   hiring: z.enum(['all', 'yes']).optional(),
   q: z.string().trim().optional(),
   cursor: z.coerce.number().int().min(0).optional(),
-  limit: z.coerce.number().int().min(1).max(100).optional(),
+  limit: z.coerce.number().int().min(1).max(500).optional(),
 });

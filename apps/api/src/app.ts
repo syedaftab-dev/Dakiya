@@ -3,6 +3,7 @@ import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
+import multer from 'multer';
 import { config } from './config.js';
 import { getDb } from './db/index.js';
 import { createAuthRouter } from './routes/auth.js';
@@ -51,8 +52,11 @@ export function createApp(db?: DbClient) {
   app.use('/api', createMethodRouter(database));
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-    if (err && typeof err === 'object' && 'code' in err && err.code === 'LIMIT_FILE_SIZE') {
-      return res.status(413).json({ error: 'Uploaded CV exceeds the 5 MB file size limit.' });
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({ error: 'Uploaded CV exceeds the 5 MB file size limit.' });
+      }
+      return res.status(400).json({ error: `Invalid upload: ${err.message}` });
     }
     const message = err instanceof Error ? err.message : 'Unexpected server error';
     if (config.nodeEnv !== 'test') {

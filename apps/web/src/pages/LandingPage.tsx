@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import gsap from 'gsap';
 import { api } from '../lib/api';
-import { StartupBadge } from '../components/Avatar';
-import { PostmarkMark } from '../components/PostmarkMark';
+import { GlazeLoader } from '../components/GlazeLoader';
+import { HeroKeychainCanvas } from '../components/HeroKeychainCanvas';
+import { GlazeLogoTicker } from '../components/GlazeLogoTicker';
+import { GlazeTimelineSection } from '../components/GlazeTimelineSection';
 
 const DEMO_FACTS = [
   { id: 'college', num: 1, label: 'IIIT-DM Kurnool', source: 'Your CV' },
@@ -11,10 +14,17 @@ const DEMO_FACTS = [
   { id: 'project', num: 3, label: 'Tessera-RAG (GitHub)', source: 'Your CV' },
 ] as const;
 
-const CORPUS_SAMPLE = ['Portkey', 'Kombai', 'TestSigma', 'Cutshort'] as const;
-
 export function LandingPage() {
   const [hoveredFact, setHoveredFact] = useState<string | null>('college');
+  const [heroReady, setHeroReady] = useState(false);
+  const [wipeStarted, setWipeStarted] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
+
+  const headlineRef = useRef<HTMLSpanElement | null>(null);
+  const subRef = useRef<HTMLParagraphElement | null>(null);
+  const ctaRef = useRef<HTMLDivElement | null>(null);
+  const entrancePlayedRef = useRef(false);
+
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -26,55 +36,125 @@ export function LandingPage() {
     },
   });
 
+  const handleReady = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
+  const handleWipeStart = useCallback(() => {
+    setWipeStarted(true);
+  }, []);
+
+  const handleLoaderDone = useCallback(() => {
+    setLoaderDone(true);
+  }, []);
+
+  useEffect(() => {
+    if (!wipeStarted || entrancePlayedRef.current) return;
+    entrancePlayedRef.current = true;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    const hl = headlineRef.current;
+    const sub = subRef.current;
+    const cta = ctaRef.current;
+    const headerPills = document.querySelectorAll('[data-glaze-header] > div');
+
+    if (hl) {
+      gsap.fromTo(
+        hl,
+        { yPercent: 105 },
+        { yPercent: 0, duration: 1.2, delay: 0.35, ease: 'expo.out' }
+      );
+    }
+    const rightEls = [sub, cta].filter(Boolean);
+    if (rightEls.length > 0) {
+      gsap.fromTo(
+        rightEls,
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.0, delay: 0.55, stagger: 0.1, ease: 'expo.out' }
+      );
+    }
+    if (headerPills.length > 0) {
+      gsap.fromTo(
+        headerPills,
+        { y: -20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, delay: 0.4, stagger: 0.08, ease: 'expo.out' }
+      );
+    }
+  }, [wipeStarted]);
+
   return (
-    <div className="py-4 sm:py-8 space-y-16">
-      <section className="max-w-[820px] mx-auto pt-4 sm:pt-8 text-center">
-        <h1 className="text-4xl sm:text-[58px] font-bold tracking-[-0.03em] text-ink leading-[1.06]">
-          Write to founders like you actually read their work.
-        </h1>
-        <p className="text-[17px] sm:text-[19px] text-[#4A5A6E] leading-relaxed max-w-[600px] mx-auto mt-5">
-          Dakiya reads your CV into editable facts, ranks Indian startup founders by genuine
-          overlap, and drafts short letters where every claim traces back to a source.
-        </p>
+    <div className="w-full">
+      {!loaderDone && (
+        <GlazeLoader
+          ready={heroReady}
+          onWipeStart={handleWipeStart}
+          onDone={handleLoaderDone}
+        />
+      )}
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-          <Link
-            to="/onboard"
-            className="btn-primary min-h-[52px] px-8 text-[16px] no-underline"
-          >
-            Start with your CV
-          </Link>
-          <button
-            type="button"
-            className="btn-secondary min-h-[52px] px-7 text-[15px]"
-            onClick={() => demoMutation.mutate()}
-            disabled={demoMutation.isPending}
-          >
-            {demoMutation.isPending ? 'Loading demo…' : 'Open the demo'}
-          </button>
+      {/* Section 1: Hero with live 3D physics keychain & bottom-anchored typography */}
+      <section className="glaze-hero relative w-full h-[100svh] md:h-screen min-h-[560px] overflow-hidden flex flex-col justify-end">
+        <HeroKeychainCanvas playEntrance={wipeStarted} onReady={handleReady} />
+
+        <div className="relative z-10 pointer-events-none flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-10 px-5 pb-[14svh] sm:px-[max(24px,calc(90*var(--u)))] sm:pb-[calc(64*var(--u))]">
+          <h1 className="m-0 overflow-hidden pb-[0.08em] -mb-[0.08em] text-[#111418] font-medium text-[clamp(38px,11.5vw,56px)] sm:text-[clamp(52px,calc(92*var(--u)),98px)] leading-[0.96] tracking-[-0.03em] max-w-[14ch]">
+            <span ref={headlineRef} className="inline-block">
+              Write to founders like you actually read their work.
+            </span>
+          </h1>
+
+          <div className="flex flex-col items-start md:pb-[calc(10*var(--u))] shrink-0">
+            <p
+              ref={subRef}
+              className="text-[16px] sm:text-[clamp(18px,calc(23.5*var(--u)),24px)] leading-[1.18] tracking-[0.01em] text-[#111418] max-w-[30ch]"
+            >
+              Dakiya reads your CV into editable facts and drafts letters with zero invented
+              claims.
+            </p>
+
+            <div
+              ref={ctaRef}
+              className="pointer-events-auto flex flex-wrap items-center gap-3 mt-5 sm:mt-[calc(28*var(--u))]"
+            >
+              <Link
+                to="/onboard"
+                className="glaze-cta inline-flex items-center justify-center min-h-[44px] sm:min-h-[48px] px-6 sm:px-[29px] rounded-[12px] sm:rounded-[13px] text-[15px] sm:text-[16px] font-medium tracking-[0.02em] no-underline"
+              >
+                Start with your CV
+              </Link>
+              <button
+                type="button"
+                className="btn-secondary bg-white/80 backdrop-blur-sm min-h-[44px] sm:min-h-[48px] px-5 text-[15px]"
+                onClick={() => demoMutation.mutate()}
+                disabled={demoMutation.isPending}
+              >
+                {demoMutation.isPending ? 'Loading demo…' : 'Open demo'}
+              </button>
+            </div>
+
+            {demoMutation.isError && (
+              <p className="pointer-events-auto text-xs font-medium text-[#9F2A1E] mt-2.5">
+                {demoMutation.error instanceof Error
+                  ? demoMutation.error.message
+                  : 'Could not sign into demo account.'}
+              </p>
+            )}
+          </div>
         </div>
-
-        <div className="mt-4">
-          <Link
-            to="/method"
-            className="text-sm font-medium text-stamp hover:underline transition-colors duration-200"
-          >
-            Read data &amp; email method →
-          </Link>
-        </div>
-
-        {demoMutation.isError && (
-          <p className="text-sm font-medium text-[#9F2A1E] mt-3">
-            {demoMutation.error instanceof Error
-              ? demoMutation.error.message
-              : 'Could not sign into demo account.'}
-          </p>
-        )}
       </section>
 
+      {/* Section 2: Endlessly drifting scroll-reactive startup ticker */}
+      <GlazeLogoTicker />
+
+      {/* Section 3: Dark V1/V2 Timeline -> Centered Statement FLIP Flight */}
+      <GlazeTimelineSection />
+
+      {/* Grounded evidence demo card + Method link */}
       <section
         aria-label="Grounded review preview"
-        className="max-w-[1000px] mx-auto"
+        className="max-w-[1000px] mx-auto px-4 sm:px-8 pb-20 space-y-6"
       >
         <div className="sheet-panel p-3 sm:p-4 rounded-[24px]">
           <div className="bg-sheet border border-rule rounded-[16px] grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_310px] overflow-hidden text-left">
@@ -121,9 +201,9 @@ export function LandingPage() {
 
             <div className="bg-[#F8FAFC] border-t md:border-t-0 md:border-l border-rule p-6 sm:p-7 flex flex-col justify-between">
               <div>
-                <h2 className="text-[15px] font-semibold text-ink mb-4">
+                <h3 className="text-[15px] font-semibold text-ink mb-4">
                   Where it comes from
-                </h2>
+                </h3>
                 <div className="space-y-3">
                   {DEMO_FACTS.map((fact) => {
                     const active = hoveredFact === fact.id;
@@ -163,93 +243,15 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-      </section>
 
-      <section className="max-w-[1100px] mx-auto text-center space-y-3.5">
-        <p className="text-[13.5px] text-ink-muted">
-          135 startups from official sites, the Y Combinator directory and Wikipedia
-        </p>
-        <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-9 text-[15px] font-semibold text-[#4A5A6E]">
-          {CORPUS_SAMPLE.map((company) => (
-            <span key={company} className="inline-flex items-center gap-2">
-              <StartupBadge name={company} />
-              {company}
-            </span>
-          ))}
+        <div className="text-center pt-2">
+          <Link
+            to="/method"
+            className="text-sm font-medium text-stamp hover:underline transition-colors duration-200"
+          >
+            Read data &amp; email verification method →
+          </Link>
         </div>
-      </section>
-
-      <section id="how-it-works" className="max-w-[1100px] mx-auto space-y-7">
-        <h2 className="text-[30px] sm:text-[32px] font-bold text-center tracking-[-0.02em] text-ink">
-          How it works
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="sheet-panel p-7">
-            <span className="w-[22px] h-[22px] rounded-full bg-stamp text-white text-[12px] font-semibold leading-[22px] text-center inline-block">
-              1
-            </span>
-            <h3 className="text-[18px] font-semibold text-ink mt-4 mb-1.5">
-              Add your background
-            </h3>
-            <p className="text-[13.5px] text-ink-muted">
-              Upload a CV. Edit what Dakiya read.
-            </p>
-            <div className="bg-paper rounded-[12px] p-3.5 mt-4 flex flex-wrap gap-1.5">
-              <span className="status-pill">IIIT-DM Kurnool</span>
-              <span className="status-pill">TypeScript</span>
-              <span className="status-pill">Tessera-RAG</span>
-            </div>
-          </div>
-
-          <div className="sheet-panel p-7">
-            <span className="w-[22px] h-[22px] rounded-full bg-stamp text-white text-[12px] font-semibold leading-[22px] text-center inline-block">
-              2
-            </span>
-            <h3 className="text-[18px] font-semibold text-ink mt-4 mb-1.5">
-              Find the right people
-            </h3>
-            <p className="text-[13.5px] text-ink-muted">
-              See founders ranked by real overlap.
-            </p>
-            <div className="bg-paper rounded-[12px] p-3.5 mt-4 space-y-2.5 text-sm font-medium text-ink">
-              <div className="flex items-center gap-2.5">
-                <PostmarkMark label={1} size={24} />
-                <span>Rohit Agarwal</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <PostmarkMark label={2} size={24} />
-                <span>Ayush Garg</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="sheet-panel p-7">
-            <span className="w-[22px] h-[22px] rounded-full bg-stamp text-white text-[12px] font-semibold leading-[22px] text-center inline-block">
-              3
-            </span>
-            <h3 className="text-[18px] font-semibold text-ink mt-4 mb-1.5">
-              Review and send
-            </h3>
-            <p className="text-[13.5px] text-ink-muted">
-              Edit the letter. Send a test to yourself.
-            </p>
-            <div className="bg-paper rounded-[12px] p-3.5 mt-4 font-serif text-[16px] text-ink">
-              Open to a <span className="claim-grounded">15-minute chat</span> this week?
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="text-center pt-4 pb-10">
-        <h2 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.02em] text-ink mb-5">
-          Upload your CV and see your list.
-        </h2>
-        <Link
-          to="/onboard"
-          className="btn-primary min-h-[52px] px-8 text-[16px] no-underline"
-        >
-          Get started
-        </Link>
       </section>
     </div>
   );

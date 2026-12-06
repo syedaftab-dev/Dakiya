@@ -67,7 +67,7 @@ test('main flow: signup -> upload CV -> confirm facts -> ranked people -> draft 
   await expect(page.getByText('Draft approved.')).toBeVisible();
 
   await page.getByRole('button', { name: 'Send test to me' }).click();
-  await expect(page.getByText(/Test email sent to your inbox/)).toBeVisible();
+  await expect(page.getByText(/Test email (sent to|captured in local Mailpit)/)).toBeVisible();
 
   // Confirm fake SMTP server received ONLY the signed-in user's own email
   const inboxRes = await request.get('/api/test-smtp-inbox');

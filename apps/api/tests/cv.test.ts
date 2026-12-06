@@ -65,4 +65,23 @@ describe('CV parser and magic-byte validation', () => {
       /binary content/
     );
   });
+
+  it('keeps college free of degree tokens and skips bullet-verb project leaks', () => {
+    const sample = [
+      'Aarav Test',
+      'Education',
+      'IIITDM Kurnool — B.Tech CSE (2022 - 2026)',
+      'Projects',
+      'Dakiya Grounded Outreach',
+      '- Established GitHub Actions CI/CD pipeline with Docker and TypeScript',
+      'Achievements',
+      '- Finalist at Smart India Hackathon 2025',
+    ].join('\n');
+
+    const parsed = parseCVTextDeterministic(sample);
+    expect(parsed.college).toBe('IIITDM Kurnool');
+    expect(parsed.projects.some((p) => p.name.includes('Dakiya Grounded Outreach'))).toBe(true);
+    expect(parsed.projects.some((p) => p.name.startsWith('Established'))).toBe(false);
+    expect(parsed.projects.some((p) => p.name.includes('Finalist'))).toBe(false);
+  });
 });

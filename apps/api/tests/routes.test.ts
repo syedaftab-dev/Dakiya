@@ -52,7 +52,14 @@ describe('Express API routes, full user flow, and security guards', () => {
     const setCookieHeader = signup.headers['set-cookie']?.[0] ?? '';
     expect(setCookieHeader).toContain('HttpOnly');
 
-    // 2. Upload CV text
+    // 2. Reject invalid spoofed PDF upload cleanly with 400 (not 500)
+    const badUpload = await agent
+      .post('/api/profile/upload')
+      .attach('cv', Buffer.from('NOT_A_PDF_HEADER fake'), { filename: 'spoof.pdf', contentType: 'application/pdf' });
+    expect(badUpload.status).toBe(400);
+    expect(badUpload.body.error).toMatch(/magic bytes/i);
+
+    // 2b. Upload CV text
     const upload = await agent.post('/api/profile/upload').send({
       rawText: [
         'Riya Deshmukh',
@@ -84,7 +91,11 @@ describe('Express API routes, full user flow, and security guards', () => {
     expect(matchRes.status).toBe(200);
     expect(matchRes.body.total).toBeGreaterThanOrEqual(250);
 
-    // 5. Browse people with trigram search
+    // 5. Browse people with >100 page limit & trigram search
+    const fullListRes = await agent.get('/api/people?limit=400');
+    expect(fullListRes.status).toBe(200);
+    expect(fullListRes.body.items.length).toBeGreaterThan(100);
+
     const peopleRes = await agent.get('/api/people?q=Sarvm');
     expect(peopleRes.status).toBe(200);
     expect(peopleRes.body.items.some((p: any) => p.startup.name === 'Sarvam AI')).toBe(true);
@@ -171,6 +182,23 @@ describe('Express API routes, full user flow, and security guards', () => {
     const pipelineRes = await agent.get('/api/pipeline');
     expect(pipelineRes.status).toBe(200);
     expect(pipelineRes.body.counts.sent).toBe(1);
+    expect(pipelineRes.body.items[0]?.latestNote).toBe('Sent manually from Gmail');
+
+    // 10b. Re-sending test email after marking sent must preserve 'sent' status
+    const smtpAfterSent = await startFakeSmtpServer();
+    const prevHost2 = process.env.SMTP_HOST;
+    const prevPort2 = process.env.SMTP_PORT;
+    process.env.SMTP_HOST = '127.0.0.1';
+    process.env.SMTP_PORT = String(smtpAfterSent.port);
+    try {
+      const retestRes = await agent.post(`/api/drafts/${cleanDraftId}/test-send`).send({});
+      expect(retestRes.status).toBe(200);
+      expect(retestRes.body.draft.status).toBe('sent');
+    } finally {
+      process.env.SMTP_HOST = prevHost2;
+      process.env.SMTP_PORT = prevPort2;
+      await smtpAfterSent.close();
+    }
 
     // 11. Method stats returns live corpus counts and report markdown
     const methodRes = await agent.get('/api/method/stats');

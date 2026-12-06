@@ -105,4 +105,20 @@ describe('grounded email composer & validator', () => {
       globalThis.fetch = origFetch;
     }
   });
+
+  it('formats verb-led project facts grammatically without "recently built Established..."', async () => {
+    const verbProjectCtx: GroundingContext = {
+      ...CTX,
+      userFacts: [
+        { id: 'f1', kind: 'college', value: 'IIITDM Kurnool', source: 'cv' },
+        { id: 'f2', kind: 'project', value: 'Established GitHub Actions CI/CD workflow', source: 'cv' },
+        { id: 'f3', kind: 'skill', value: 'TypeScript', source: 'cv' },
+      ],
+    };
+
+    const composed = await composeGroundedEmail(verbProjectCtx, { tone: 'warm', ask: 'call' });
+    expect(composed.lint.ok).toBe(true);
+    expect(composed.body).not.toMatch(/recently built\s+established/i);
+    expect(composed.subject).not.toContain('Established GitHub Actions CI/CD workflow');
+  });
 });

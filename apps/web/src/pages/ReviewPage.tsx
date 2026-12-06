@@ -292,6 +292,22 @@ export function ReviewPage() {
               </p>
             ))}
           </section>
+
+          {current.followUps && current.followUps.length > 0 && (
+            <section className="sheet-panel p-4 space-y-2.5 text-sm">
+              <h2 className="font-semibold">Follow-up cadence</h2>
+              {current.followUps.map((fu) => (
+                <details key={fu.day} className="border-t border-rule pt-2 first:border-t-0 first:pt-0">
+                  <summary className="cursor-pointer text-xs font-medium text-stamp">
+                    Day {fu.day} follow-up · {fu.subject}
+                  </summary>
+                  <pre className="mt-2 text-xs text-ink-muted whitespace-pre-wrap font-serif leading-relaxed bg-paper p-2.5 rounded-chip border border-rule">
+                    {fu.body}
+                  </pre>
+                </details>
+              ))}
+            </section>
+          )}
         </aside>
 
         <section

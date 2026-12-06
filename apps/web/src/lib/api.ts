@@ -131,6 +131,11 @@ export interface DraftBundleItem {
     verifiedAt: string;
   };
   facts: Fact[];
+  followUps?: Array<{
+    day: 5 | 12;
+    subject: string;
+    body: string;
+  }>;
 }
 
 export interface PipelineResponse {

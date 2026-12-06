@@ -2,11 +2,14 @@ node_modules/
 dist/
 build/
 .vite/
+uploads/
 .env
 .env.local
 .env.*.local
 *.log
 *.tsbuildinfo
 coverage/
+playwright-report/
+test-results/
 .DS_Store
 Thumbs.db

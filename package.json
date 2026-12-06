@@ -10,11 +10,22 @@
     "dev": "pnpm --parallel --filter @dakiya/api --filter @dakiya/web dev",
     "build": "pnpm --filter @dakiya/shared build && pnpm --filter @dakiya/api build && pnpm --filter @dakiya/web build",
     "test": "pnpm --filter @dakiya/shared test && pnpm --filter @dakiya/api test && pnpm --filter @dakiya/web test",
+    "lint": "eslint .",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,css}\" \"packages/**/*.ts\" \"scripts/**/*.ts\"",
+    "e2e": "playwright test",
+    "security-check": "pnpm --filter @dakiya/api exec tsx ../../scripts/check-secrets.ts",
     "db:generate": "pnpm --filter @dakiya/api db:generate",
     "db:migrate": "pnpm --filter @dakiya/api db:migrate",
     "db:push": "pnpm --filter @dakiya/api db:push",
     "seed": "pnpm --filter @dakiya/api exec tsx ../../scripts/seed.ts",
     "verify-domains": "pnpm --filter @dakiya/api exec tsx ../../scripts/verify-domains.ts",
     "guess-emails": "pnpm --filter @dakiya/api exec tsx ../../scripts/guess-emails.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@playwright/test": "^1.50.1",
+    "eslint": "^9.20.0",
+    "prettier": "^3.5.1",
+    "typescript-eslint": "^8.24.0"
   }
 }

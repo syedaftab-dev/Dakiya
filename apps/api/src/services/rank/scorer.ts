@@ -35,13 +35,14 @@ export interface RankedFounderResult {
   replyLikelihood: 'high' | 'medium' | 'exploratory';
 }
 
-const WEIGHTS = {
+export const RANK_WEIGHTS = {
   sector: 0.3,
   background: 0.25,
   skills: 0.2,
   stage: 0.15,
   interests: 0.1,
 } as const;
+const WEIGHTS = RANK_WEIGHTS;
 
 const ALUMNI_FAMILIES: Array<{ family: string; aliases: RegExp }> = [
   { family: 'IIT', aliases: /\b(iit|indian institute of technology)\b/i },

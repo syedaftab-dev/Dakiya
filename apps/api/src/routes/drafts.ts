@@ -15,7 +15,7 @@ import {
   startups,
 } from '../db/index.js';
 import { requireAuth, type AuthenticatedRequest } from '../lib/auth.js';
-import { composeGroundedEmail } from '../services/compose/composer.js';
+import { buildFollowUps, composeGroundedEmail } from '../services/compose/composer.js';
 import { validateAndGroundEmail, type GroundingContext } from '../services/compose/validator.js';
 import { rankFounders } from '../services/rank/scorer.js';
 import { sendTestEmailToSelf } from '../services/send/mailer.js';
@@ -24,7 +24,7 @@ import { config } from '../config.js';
 export function createDraftsRouter(db = getDb()) {
   const router = Router();
 
-  async function loadDraftBundle(userId: string) {
+  async function loadDraftBundle(userId: string, userName = 'Dakiya User') {
     const userMatches = await db.select().from(matches).where(eq(matches.userId, userId));
     if (userMatches.length === 0) return [];
     const matchIds = userMatches.map((m) => m.id);
@@ -58,6 +58,13 @@ export function createDraftsRouter(db = getDb()) {
           founder,
           startup,
           facts: userFacts,
+          followUps: buildFollowUps(
+            founder.name,
+            startup.name,
+            startup.techTags,
+            userName,
+            draft.subject
+          ),
         };
       })
       .filter((item): item is NonNullable<typeof item> => item !== null);
@@ -65,7 +72,7 @@ export function createDraftsRouter(db = getDb()) {
 
   router.get('/drafts', requireAuth, async (req: AuthenticatedRequest, res, next) => {
     try {
-      const items = await loadDraftBundle(req.user!.id);
+      const items = await loadDraftBundle(req.user!.id, req.user!.name);
       return res.json({ items });
     } catch (err) {
       next(err);
@@ -74,7 +81,7 @@ export function createDraftsRouter(db = getDb()) {
 
   router.get('/pipeline', requireAuth, async (req: AuthenticatedRequest, res, next) => {
     try {
-      const items = await loadDraftBundle(req.user!.id);
+      const items = await loadDraftBundle(req.user!.id, req.user!.name);
       const counts = items.reduce<Record<string, number>>((acc, item) => {
         acc[item.draft.status] = (acc[item.draft.status] ?? 0) + 1;
         return acc;

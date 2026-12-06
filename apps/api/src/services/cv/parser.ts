@@ -77,13 +77,41 @@ const INDIAN_CITIES = [
 const COLLEGE_REGEX =
   /\b((?:IIT|IIIT|NIT|BITS|VIT|SRM|DTU|NSUT|IIIT-DM|IISc|IIM|ISI|MIT|Manipal|DAIICT|COEP|VJTI|Jadavpur|Anna University|RVCE|PES|BMSCE|MSRIT|Ashoka|Plaksha|Thapar)[\w\s,&-]{0,45})/i;
 
+export function detectMagicFormat(buffer: Buffer): 'pdf' | 'zip' | 'text' | 'binary' {
+  if (buffer.length >= 5 && buffer.subarray(0, 5).toString('ascii') === '%PDF-') {
+    return 'pdf';
+  }
+  if (
+    buffer.length >= 4 &&
+    buffer[0] === 0x50 &&
+    buffer[1] === 0x4b &&
+    buffer[2] === 0x03 &&
+    buffer[3] === 0x04
+  ) {
+    return 'zip';
+  }
+  // Reject binary payloads containing NUL bytes
+  const sample = buffer.subarray(0, Math.min(buffer.length, 4096));
+  if (sample.includes(0x00)) {
+    return 'binary';
+  }
+  return 'text';
+}
+
 export async function extractTextFromFile(
   buffer: Buffer,
   filename: string,
   mimetype?: string
 ): Promise<string> {
   const lower = filename.toLowerCase();
+  const magic = detectMagicFormat(buffer);
+
   if (lower.endsWith('.pdf') || mimetype === 'application/pdf') {
+    if (magic !== 'pdf') {
+      throw new Error(
+        'Invalid PDF file: magic bytes do not match %PDF-. Please upload a genuine PDF file.'
+      );
+    }
     const data = await pdfParse(buffer);
     const text = (data.text ?? '').trim();
     if (text.length < 25) {
@@ -98,6 +126,11 @@ export async function extractTextFromFile(
     lower.endsWith('.docx') ||
     mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
   ) {
+    if (magic !== 'zip') {
+      throw new Error(
+        'Invalid DOCX file: magic bytes do not match OOXML/ZIP header. Please upload a valid DOCX.'
+      );
+    }
     const result = await mammoth.extractRawText({ buffer });
     const text = (result.value ?? '').trim();
     if (text.length < 20) {
@@ -107,6 +140,9 @@ export async function extractTextFromFile(
   }
 
   if (lower.endsWith('.txt') || lower.endsWith('.md') || mimetype?.startsWith('text/')) {
+    if (magic !== 'text') {
+      throw new Error('Invalid text file: binary content detected.');
+    }
     const text = buffer.toString('utf8').trim();
     if (text.length < 20) {
       throw new Error('Uploaded text file is too short to parse.');

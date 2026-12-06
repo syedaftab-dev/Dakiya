@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parseCsv } from '../../../scripts/csv.js';
+import { validateSeedRows } from '../../../scripts/seed.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../../../data');
@@ -40,5 +41,47 @@ describe('seed data integrity', () => {
       expect(f.name).toBeTruthy();
       expect(f.source_url).toMatch(/^https?:\/\//);
     }
+  });
+
+  it('fails loudly when source_url or verified_at is missing', () => {
+    expect(() =>
+      validateSeedRows(
+        [
+          {
+            name: 'Example Co',
+            slug: 'example-co',
+            website: 'https://example.com',
+            domain: 'example.com',
+            one_liner: 'Builds tools',
+            sector: 'SaaS',
+            stage: 'Seed',
+            hq_city: 'Bengaluru',
+            source_url: '',
+            verified_at: '2026-12-05',
+          },
+        ],
+        []
+      )
+    ).toThrow(/source_url/);
+
+    expect(() =>
+      validateSeedRows(
+        [
+          {
+            name: 'Example Co',
+            slug: 'example-co',
+            website: 'https://example.com',
+            domain: 'example.com',
+            one_liner: 'Builds tools',
+            sector: 'SaaS',
+            stage: 'Seed',
+            hq_city: 'Bengaluru',
+            source_url: 'https://example.com',
+            verified_at: '',
+          },
+        ],
+        []
+      )
+    ).toThrow(/verified_at/);
   });
 });

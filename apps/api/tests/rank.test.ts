@@ -5,6 +5,7 @@ import {
   type RankableFounder,
   type RankableStartup,
 } from '../src/services/rank/scorer.js';
+import { trigramSimilarity } from '../src/services/rank/trigram.js';
 
 const STARTUPS: RankableStartup[] = [
   {
@@ -236,5 +237,12 @@ describe('deterministic founder ranker (5 golden cases)', () => {
     ];
     const ranked = rankFounders([{ kind: 'skill', value: 'Python', source: 'cv', weight: 1 }], tiedFounders, tiedStartups);
     expect(ranked[0]?.founderId).toBe('fb');
+  });
+
+  it('trigramSimilarity ranks close typos higher than unrelated names', () => {
+    expect(trigramSimilarity('Sarvm', 'Sarvam AI')).toBeGreaterThan(
+      trigramSimilarity('Sarvm', 'Razorpay')
+    );
+    expect(trigramSimilarity('Nikuj Verma', 'Nikunj Verma')).toBeGreaterThan(0.45);
   });
 });

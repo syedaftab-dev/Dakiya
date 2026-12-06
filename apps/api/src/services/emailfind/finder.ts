@@ -1,12 +1,9 @@
 import dns from 'node:dns/promises';
 import net from 'node:net';
 import type { EmailCandidateStatus } from '@dakiya/shared';
+import { extractDomain, generateEmailPatterns, type EmailPatternCandidate } from './patterns.js';
 
-export interface EmailPatternCandidate {
-  address: string;
-  pattern: 'first' | 'first.last' | 'f.last' | 'firstl' | 'first_last' | 'last';
-  priorConfidence: number;
-}
+export { extractDomain, generateEmailPatterns, type EmailPatternCandidate };
 
 export interface DomainCheckResult {
   domain: string;
@@ -32,48 +29,6 @@ const FREE_OR_DISPOSABLE_DOMAINS = new Set([
   'yopmail.com',
   'tempmail.com',
 ]);
-
-function cleanNamePart(part: string): string {
-  return part
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^a-z]/g, '');
-}
-
-export function extractDomain(websiteOrDomain: string): string {
-  const trimmed = websiteOrDomain.trim().toLowerCase();
-  const withoutProtocol = trimmed.replace(/^https?:\/\//, '').replace(/^www\./, '');
-  return withoutProtocol.split(/[/?#]/)[0] ?? trimmed;
-}
-
-export function generateEmailPatterns(fullName: string, domainInput: string): EmailPatternCandidate[] {
-  const domain = extractDomain(domainInput);
-  const parts = fullName
-    .trim()
-    .split(/\s+/)
-    .map(cleanNamePart)
-    .filter(Boolean);
-
-  if (parts.length === 0 || !domain) return [];
-  const first = parts[0]!;
-  const last = parts.length > 1 ? parts[parts.length - 1]! : '';
-
-  const candidates: EmailPatternCandidate[] = [
-    { address: `${first}@${domain}`, pattern: 'first', priorConfidence: 0.48 },
-  ];
-
-  if (last && last !== first) {
-    candidates.push(
-      { address: `${first}.${last}@${domain}`, pattern: 'first.last', priorConfidence: 0.32 },
-      { address: `${first[0]}.${last}@${domain}`, pattern: 'f.last', priorConfidence: 0.09 },
-      { address: `${first}${last[0]}@${domain}`, pattern: 'firstl', priorConfidence: 0.05 },
-      { address: `${first}_${last}@${domain}`, pattern: 'first_last', priorConfidence: 0.04 },
-      { address: `${last}@${domain}`, pattern: 'last', priorConfidence: 0.02 }
-    );
-  }
-
-  return candidates;
-}
 
 async function probeSmtpCatchAll(mxHost: string, domain: string): Promise<boolean | null> {
   // Non-invasive catch-all probe to a clearly non-existent mailbox alias.

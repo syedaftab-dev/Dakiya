@@ -16,6 +16,7 @@ import {
   type AuthenticatedRequest,
 } from '../lib/auth.js';
 import { rankFounders } from '../services/rank/scorer.js';
+import { trigramSimilarity } from '../services/rank/trigram.js';
 
 export function createPeopleRouter(db = getDb()) {
   const router = Router();
@@ -151,20 +152,35 @@ export function createPeopleRouter(db = getDb()) {
       }
       if (q) {
         const qLower = q.toLowerCase();
-        rows = rows.filter((r) =>
-          [
-            r.name,
-            r.role,
-            r.college ?? '',
-            r.startup.name,
-            r.startup.oneLiner,
-            ...r.startup.techTags,
-            ...r.startup.sector,
-          ]
-            .join(' ')
-            .toLowerCase()
-            .includes(qLower)
-        );
+        rows = rows
+          .map((r) => {
+            const haystack = [
+              r.name,
+              r.role,
+              r.college ?? '',
+              r.startup.name,
+              r.startup.oneLiner,
+              ...r.startup.techTags,
+              ...r.startup.sector,
+            ]
+              .join(' ')
+              .toLowerCase();
+            const exactMatch = haystack.includes(qLower);
+            const trigramScore = Math.max(
+              trigramSimilarity(qLower, r.name),
+              trigramSimilarity(qLower, r.startup.name)
+            );
+            return { r, matched: exactMatch || trigramScore >= 0.25, trigramScore, exactMatch };
+          })
+          .filter((item) => item.matched)
+          .sort((a, b) => {
+            if (a.exactMatch !== b.exactMatch) return a.exactMatch ? -1 : 1;
+            if (Math.abs(b.trigramScore - a.trigramScore) > 0.08) {
+              return b.trigramScore - a.trigramScore;
+            }
+            return a.r.rank - b.r.rank;
+          })
+          .map((item) => item.r);
       }
 
       const totalFiltered = rows.length;

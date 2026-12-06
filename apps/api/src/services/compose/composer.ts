@@ -136,12 +136,12 @@ function pickProofOfWork(ctx: GroundingContext): { label: string; line: string }
 function buildWhyStartupLine(ctx: GroundingContext, tone: DraftTone): string {
   const oneLiner = ctx.startup.oneLiner.replace(/\.$/, '');
   if (tone === 'formal') {
-    return `Your focus on ${oneLiner} aligns closely with the problems I want to work on.`;
+    return `${ctx.startup.name}'s work (${oneLiner}) aligns closely with the problems I want to work on.`;
   }
   if (tone === 'direct') {
-    return `${ctx.startup.name}'s focus on ${oneLiner} stood out immediately.`;
+    return `${ctx.startup.name}'s focus (${oneLiner}) stood out immediately.`;
   }
-  return `What stood out about ${ctx.startup.name} is ${oneLiner}.`;
+  return `What stood out about ${ctx.startup.name} is its work: ${oneLiner}.`;
 }
 
 function buildAskLine(ctx: GroundingContext, ask: DraftAsk, tone: DraftTone): string {
@@ -164,12 +164,18 @@ function buildSubject(sharedTag: string, proofLabel: string): string {
   return words.slice(0, 8).join(' ');
 }
 
-function buildFollowUps(
-  ctx: GroundingContext,
+export function buildFollowUps(
+  founderName: string,
+  startupName: string,
+  techTags: string[],
+  userName: string,
   originalSubject: string,
-  proofLine: string
+  proofLine?: string
 ): ComposedEmail['followUps'] {
-  const fname = firstName(ctx.founder.name);
+  const fname = firstName(founderName);
+  const hook = proofLine
+    ? proofLine.replace(/\.$/, '')
+    : `building with ${techTags.slice(0, 2).join(' and ') || 'modern systems'}`;
   return [
     {
       day: 5,
@@ -177,12 +183,12 @@ function buildFollowUps(
       body: [
         `Hi ${fname},`,
         '',
-        `Bumping this once in case it got buried — ${proofLine.replace(/\.$/, '')}, and would still love to share a short note on ${ctx.startup.name}.`,
+        `Bumping this once in case it got buried — ${hook}, and would still love to share a short note on ${startupName}.`,
         '',
         `Would a 15-minute chat next week work?`,
         '',
         `Best,`,
-        ctx.userName,
+        userName,
       ].join('\n'),
     },
     {
@@ -191,10 +197,10 @@ function buildFollowUps(
       body: [
         `Hi ${fname},`,
         '',
-        `Last follow-up here so I don't crowd your inbox. Wishing you and the ${ctx.startup.name} team a strong quarter ahead — feel free to reach out anytime if you're looking for help on ${ctx.startup.techTags.slice(0, 2).join(' or ') || 'engineering'}.`,
+        `Last follow-up here so I don't crowd your inbox. Wishing you and the ${startupName} team a strong quarter ahead — feel free to reach out anytime if you're looking for help on ${techTags.slice(0, 2).join(' or ') || 'engineering'}.`,
         '',
         `Best,`,
-        ctx.userName,
+        userName,
       ].join('\n'),
     },
   ];
@@ -218,10 +224,11 @@ async function tryOllamaPolish(
         model: ollamaModel,
         format: 'json',
         stream: false,
+        system: 'rephrase only, add no new facts, keep every URL and name exactly',
         prompt: [
           `Lightly polish this cold email for a ${tone} tone.`,
           'STRICT RULES:',
-          '1. Do NOT add any new company, college, metric, URL, or fact not already present in the input.',
+          '1. Rephrase only, add no new facts, keep every URL and name exactly.',
           '2. Keep under 105 words, keep exactly 1 question, subject <= 8 words.',
           '3. Never use "hope this finds you well", "passionate", or "synergy".',
           'Return JSON: {"subject": string, "body": string}',
@@ -273,7 +280,14 @@ export async function composeGroundedEmail(
   ].join('\n');
 
   const deterministicValidation = validateAndGroundEmail(subject, body, ctx);
-  const followUps = buildFollowUps(ctx, subject, proof.line);
+  const followUps = buildFollowUps(
+    ctx.founder.name,
+    ctx.startup.name,
+    ctx.startup.techTags,
+    ctx.userName,
+    subject,
+    proof.line
+  );
 
   if (options?.ollamaUrl) {
     const polished = await tryOllamaPolish(

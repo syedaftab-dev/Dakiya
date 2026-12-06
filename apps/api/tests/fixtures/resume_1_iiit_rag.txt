@@ -1,0 +1,18 @@
+Aarav Sharma
+Bengaluru, India | https://github.com/aarav-dev | https://linkedin.com/in/aarav
+
+Education
+IIIT-DM Kurnool — B.Tech in Computer Science (2022 - 2026)
+
+Experience
+Backend Intern at Razorpay (May 2025 - Jul 2025)
+
+Projects
+Tessera-RAG — Hybrid retrieval pipeline using TypeScript, PostgreSQL, and RAG https://github.com/aarav-dev/tessera-rag
+PulseQueue — Lightweight Redis job runner in Node.js
+
+Skills
+TypeScript, Node.js, PostgreSQL, React, Python, Docker, RAG
+
+Interests
+Developer tools, Fintech infrastructure, Applied AI

@@ -51,6 +51,9 @@ export function createApp(db?: DbClient) {
   app.use('/api', createMethodRouter(database));
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    if (err && typeof err === 'object' && 'code' in err && err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'Uploaded CV exceeds the 5 MB file size limit.' });
+    }
     const message = err instanceof Error ? err.message : 'Unexpected server error';
     if (config.nodeEnv !== 'test') {
       console.error('[dakiya-api error]', message);

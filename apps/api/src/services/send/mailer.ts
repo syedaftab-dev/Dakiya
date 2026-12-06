@@ -40,9 +40,12 @@ export async function sendTestEmailToSelf(input: TestSendInput): Promise<TestSen
     input.body,
   ].join('\n');
 
+  const smtpHost = process.env.SMTP_HOST ?? config.smtp.host;
+  const smtpPort = Number(process.env.SMTP_PORT ?? config.smtp.port);
+
   const transporter = nodemailer.createTransport({
-    host: config.smtp.host,
-    port: config.smtp.port,
+    host: smtpHost,
+    port: smtpPort,
     secure: config.smtp.secure,
     auth:
       config.smtp.user && config.smtp.pass

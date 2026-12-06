@@ -1,0 +1,17 @@
+Kabir Mehta
+Hyderabad, India | https://github.com/kabir-ml
+
+Education
+BITS Pilani — B.E. in Computer Science (2022 - 2026)
+
+Experience
+Product Engineering Intern at Postman (May 2025 - Aug 2025)
+
+Projects
+EvalBench — Latency and prompt regression harness for LLM agents https://github.com/kabir-ml/evalbench
+
+Skills
+Python, PyTorch, TypeScript, React, LLM, Agents, AWS
+
+Interests
+AI Developer Tools, B2B SaaS, Observability

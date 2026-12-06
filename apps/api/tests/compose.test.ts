@@ -76,4 +76,33 @@ describe('grounded email composer & validator', () => {
     expect(result.lint.bannedPhrases).toContain('i hope this email finds you well');
     expect(result.lint.bannedPhrases).toContain('passionate');
   });
+
+  it('discards Ollama polish and falls back to deterministic text if Ollama invents facts', async () => {
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({
+          response: JSON.stringify({
+            subject: 'IIIT + Cutshort — Stripe scale',
+            body: 'Hi Nikunj,\n\nI scaled Stripe systems by 500% and want to chat.\n\nOpen to a 15-minute call?',
+          }),
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      )) as typeof fetch;
+
+    try {
+      const composed = await composeGroundedEmail(CTX, {
+        tone: 'warm',
+        ask: 'call',
+        ollamaUrl: 'http://localhost:11434',
+        ollamaModel: 'qwen2.5:7b-instruct',
+      });
+      expect(composed.usedOllama).toBe(false);
+      expect(composed.lint.ok).toBe(true);
+      expect(composed.body).not.toContain('Stripe');
+      expect(composed.body).not.toContain('500%');
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });

@@ -1,47 +1,68 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { parseCVTextDeterministic, parsedCvToFacts } from '../src/services/cv/parser.js';
+import {
+  detectMagicFormat,
+  extractTextFromFile,
+  parsedCvToFacts,
+  parseCVTextDeterministic,
+} from '../src/services/cv/parser.js';
 
-const SAMPLE_CV = `
-Aarav Sharma
-Bengaluru, India | https://github.com/aarav-dev | https://linkedin.com/in/aarav
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURES_DIR = path.join(__dirname, 'fixtures');
 
-Education
-IIIT-DM Kurnool — B.Tech in Computer Science (2022 - 2026)
+describe('CV parser and magic-byte validation', () => {
+  it('parses 3 distinct sample resume fixtures accurately', async () => {
+    const r1 = await fs.readFile(path.join(FIXTURES_DIR, 'resume_1_iiit_rag.txt'), 'utf8');
+    const p1 = parseCVTextDeterministic(r1);
+    expect(p1.college).toContain('IIIT-DM Kurnool');
+    expect(p1.graduation_year).toBe(2026);
+    expect(p1.experience).toContain('Razorpay');
+    expect(p1.projects[0]?.name).toBe('Tessera-RAG');
+    expect(p1.skills).toContain('TypeScript');
 
-Experience
-Backend Intern at Razorpay (May 2025 - Jul 2025)
+    const r2 = await fs.readFile(path.join(FIXTURES_DIR, 'resume_2_fintech_intern.txt'), 'utf8');
+    const p2 = parseCVTextDeterministic(r2);
+    expect(p2.college).toContain('NIT Tiruchirappalli');
+    expect(p2.hometown).toBe('Pune');
+    expect(p2.experience).toContain('Cashfree Payments');
+    expect(p2.skills).toContain('Go');
+    expect(p2.skills).toContain('Kafka');
 
-Projects
-Tessera-RAG — Hybrid retrieval pipeline using TypeScript, PostgreSQL, and pgvector https://github.com/aarav-dev/tessera-rag
-PulseQueue — Lightweight Redis job runner in Node.js
+    const r3 = await fs.readFile(path.join(FIXTURES_DIR, 'resume_3_bits_saas.txt'), 'utf8');
+    const p3 = parseCVTextDeterministic(r3);
+    expect(p3.college).toContain('BITS Pilani');
+    expect(p3.hometown).toBe('Hyderabad');
+    expect(p3.experience).toContain('Postman');
+    expect(p3.skills).toContain('PyTorch');
+    expect(p3.links.github).toBe('https://github.com/kabir-ml');
 
-Skills
-TypeScript, Node.js, PostgreSQL, React, Python, Docker, RAG
-
-Interests
-Developer tools, Fintech infrastructure, Applied AI
-`;
-
-describe('CV parser', () => {
-  it('extracts college, graduation year, companies, projects, skills, and links deterministically', () => {
-    const parsed = parseCVTextDeterministic(SAMPLE_CV);
-    expect(parsed.college).toContain('IIIT-DM Kurnool');
-    expect(parsed.graduation_year).toBe(2026);
-    expect(parsed.hometown).toBe('Bengaluru');
-    expect(parsed.experience).toContain('Razorpay');
-    expect(parsed.projects.length).toBeGreaterThanOrEqual(2);
-    expect(parsed.projects[0]?.name).toBe('Tessera-RAG');
-    expect(parsed.projects[0]?.url).toBe('https://github.com/aarav-dev/tessera-rag');
-    expect(parsed.skills).toContain('TypeScript');
-    expect(parsed.skills).toContain('PostgreSQL');
-    expect(parsed.links.github).toBe('https://github.com/aarav-dev');
-  });
-
-  it('converts parsed CV into deduplicated CV facts', () => {
-    const parsed = parseCVTextDeterministic(SAMPLE_CV);
-    const facts = parsedCvToFacts(parsed);
+    const facts = parsedCvToFacts(p1);
     expect(facts.some((f) => f.kind === 'college' && f.source === 'cv')).toBe(true);
     expect(facts.some((f) => f.kind === 'company' && f.value === 'Razorpay')).toBe(true);
-    expect(facts.some((f) => f.kind === 'project' && f.value.includes('Tessera-RAG'))).toBe(true);
+  });
+
+  it('validates magic bytes and rejects mismatched binary uploads', async () => {
+    const fakePdf = Buffer.from('NOT_A_PDF_HEADER hello world', 'utf8');
+    expect(detectMagicFormat(fakePdf)).toBe('text');
+    await expect(extractTextFromFile(fakePdf, 'cv.pdf', 'application/pdf')).rejects.toThrow(
+      /magic bytes/
+    );
+
+    const fakeDocx = Buffer.from('NOT_A_ZIP_HEADER hello world', 'utf8');
+    await expect(
+      extractTextFromFile(
+        fakeDocx,
+        'cv.docx',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      )
+    ).rejects.toThrow(/magic bytes/);
+
+    const binaryTxt = Buffer.from([0x00, 0x01, 0x02, 0x03, 0x41, 0x42]);
+    expect(detectMagicFormat(binaryTxt)).toBe('binary');
+    await expect(extractTextFromFile(binaryTxt, 'cv.txt', 'text/plain')).rejects.toThrow(
+      /binary content/
+    );
   });
 });

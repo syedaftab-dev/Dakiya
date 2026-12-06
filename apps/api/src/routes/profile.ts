@@ -139,7 +139,13 @@ export function createProfileRouter(db = getDb()) {
           facts: insertedFacts,
         });
       } catch (err) {
-        if (err instanceof Error && err.message.includes('Could not extract')) {
+        if (
+          err instanceof Error &&
+          (err.message.includes('Could not extract') ||
+            err.message.includes('Invalid ') ||
+            err.message.includes('Unsupported file format') ||
+            err.message.includes('too short'))
+        ) {
           return res.status(400).json({ error: err.message });
         }
         next(err);

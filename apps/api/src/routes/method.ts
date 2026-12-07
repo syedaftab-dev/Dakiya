@@ -9,18 +9,26 @@ const DATA_DIR_CANDIDATES = [
   path.resolve(__dirname, '../../../../data'),
   path.resolve(__dirname, '../../../data'),
   path.resolve(__dirname, '../../data'),
+  path.resolve(__dirname, '../data'),
   path.resolve(process.cwd(), 'data'),
 ];
 
-async function readDataFile(filename: string): Promise<string> {
+async function readDataFile(filename: 'email_sample_report.md' | 'sources.md'): Promise<string> {
   for (const dir of DATA_DIR_CANDIDATES) {
     try {
       return await fs.readFile(path.join(dir, filename), 'utf8');
     } catch {
-      // Try next candidate path (monorepo vs Vercel Lambda includeFiles)
+      // Try next candidate path (monorepo vs Vercel service bundle)
     }
   }
-  return '';
+  // Explicit path literals ensure @vercel/nft bundles data/*.md with the Express service function.
+  try {
+    return filename === 'email_sample_report.md'
+      ? await fs.readFile(path.join(__dirname, '../data/email_sample_report.md'), 'utf8')
+      : await fs.readFile(path.join(__dirname, '../data/sources.md'), 'utf8');
+  } catch {
+    return '';
+  }
 }
 
 export function createMethodRouter(db = getDb()) {

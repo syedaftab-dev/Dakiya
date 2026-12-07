@@ -21,14 +21,25 @@ async function readDataFile(filename: 'email_sample_report.md' | 'sources.md'): 
       // Try next candidate path (monorepo vs Vercel service bundle)
     }
   }
-  // Explicit path literals ensure @vercel/nft bundles data/*.md with the Express service function.
-  try {
-    return filename === 'email_sample_report.md'
-      ? await fs.readFile(path.join(__dirname, '../data/email_sample_report.md'), 'utf8')
-      : await fs.readFile(path.join(__dirname, '../data/sources.md'), 'utf8');
-  } catch {
-    return '';
+  // Explicit path literals ensure @vercel/nft bundles data/*.md whether built from dist/ or src/.
+  const fallbackPaths =
+    filename === 'email_sample_report.md'
+      ? [
+          path.join(__dirname, '../data/email_sample_report.md'),
+          path.join(__dirname, '../../dist/data/email_sample_report.md'),
+        ]
+      : [
+          path.join(__dirname, '../data/sources.md'),
+          path.join(__dirname, '../../dist/data/sources.md'),
+        ];
+  for (const filePath of fallbackPaths) {
+    try {
+      return await fs.readFile(filePath, 'utf8');
+    } catch {
+      // Continue trying fallback paths
+    }
   }
+  return '';
 }
 
 export function createMethodRouter(db = getDb()) {

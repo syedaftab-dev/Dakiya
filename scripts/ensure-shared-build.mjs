@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -70,6 +71,8 @@ function acquireLock() {
 acquireLock();
 try {
   if (!isDistFresh()) {
+    // Clear stale composite incremental cache when dist/ was removed or out of sync
+    fs.rmSync(path.join(sharedDir, 'tsconfig.tsbuildinfo'), { force: true });
     const require = createRequire(path.join(sharedDir, 'package.json'));
     const tscBin = require.resolve('typescript/bin/tsc');
     execFileSync(process.execPath, [tscBin, '-p', 'tsconfig.json'], {

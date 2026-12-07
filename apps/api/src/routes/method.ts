@@ -5,7 +5,23 @@ import { fileURLToPath } from 'node:url';
 import { emailCandidates, founders, getDb, startups } from '../db/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '../../../../data');
+const DATA_DIR_CANDIDATES = [
+  path.resolve(__dirname, '../../../../data'),
+  path.resolve(__dirname, '../../../data'),
+  path.resolve(__dirname, '../../data'),
+  path.resolve(process.cwd(), 'data'),
+];
+
+async function readDataFile(filename: string): Promise<string> {
+  for (const dir of DATA_DIR_CANDIDATES) {
+    try {
+      return await fs.readFile(path.join(dir, filename), 'utf8');
+    } catch {
+      // Try next candidate path (monorepo vs Vercel Lambda includeFiles)
+    }
+  }
+  return '';
+}
 
 export function createMethodRouter(db = getDb()) {
   const router = Router();
@@ -25,19 +41,11 @@ export function createMethodRouter(db = getDb()) {
         }
       }
 
-      let emailSampleMarkdown = '';
-      try {
-        emailSampleMarkdown = await fs.readFile(
-          path.join(DATA_DIR, 'email_sample_report.md'),
-          'utf8'
-        );
-      } catch {
-        emailSampleMarkdown = '';
-      }
+      const emailSampleMarkdown = await readDataFile('email_sample_report.md');
 
       let sourcesMarkdown = '';
       try {
-        sourcesMarkdown = await fs.readFile(path.join(DATA_DIR, 'sources.md'), 'utf8');
+        sourcesMarkdown = await readDataFile('sources.md');
       } catch {
         sourcesMarkdown = '';
       }

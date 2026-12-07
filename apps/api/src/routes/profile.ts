@@ -18,7 +18,7 @@ import { config } from '../config.js';
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: (config.isVercel ? 4 : 5) * 1024 * 1024 },
 });
 
 export function createProfileRouter(db = getDb()) {

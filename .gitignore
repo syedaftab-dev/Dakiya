@@ -13,3 +13,6 @@ playwright-report/
 test-results/
 .DS_Store
 Thumbs.db
+
+# Vercel CLI local state
+.vercel

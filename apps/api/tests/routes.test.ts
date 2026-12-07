@@ -206,5 +206,6 @@ describe('Express API routes, full user flow, and security guards', () => {
     expect(methodRes.body.startupsCount).toBeGreaterThanOrEqual(100);
     expect(methodRes.body.foundersCount).toBeGreaterThanOrEqual(250);
     expect(methodRes.body.emailSampleMarkdown).toContain('sarvam.ai');
+    expect(methodRes.body.sourcesMarkdown.length).toBeGreaterThan(0);
   });
 });

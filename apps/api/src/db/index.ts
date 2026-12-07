@@ -14,6 +14,7 @@ export function createPool(connectionString = config.databaseUrl) {
   return new Pool({
     connectionString,
     ssl: isLocal ? undefined : { rejectUnauthorized: false },
+    max: config.isVercel ? 5 : 10,
   });
 }
 

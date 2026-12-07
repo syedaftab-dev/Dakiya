@@ -16,10 +16,11 @@ import { config } from '../config.js';
 export function createAuthRouter(db = getDb()) {
   const router = Router();
 
+  const useSecureCookie = config.nodeEnv === 'production' || config.isVercel;
   const cookieOptions = {
     httpOnly: true,
     sameSite: 'lax' as const,
-    secure: config.nodeEnv === 'production',
+    secure: useSecureCookie,
     maxAge: 1000 * 60 * 60 * 24 * 7,
     path: '/',
   };
@@ -88,7 +89,12 @@ export function createAuthRouter(db = getDb()) {
   });
 
   router.post('/logout', (_req, res) => {
-    res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+    res.clearCookie(SESSION_COOKIE_NAME, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: useSecureCookie,
+      path: '/',
+    });
     return res.json({ ok: true });
   });
 

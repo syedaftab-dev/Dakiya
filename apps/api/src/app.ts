@@ -54,7 +54,10 @@ export function createApp(db?: DbClient) {
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof multer.MulterError) {
       if (err.code === 'LIMIT_FILE_SIZE') {
-        return res.status(413).json({ error: 'Uploaded CV exceeds the 5 MB file size limit.' });
+        const maxMb = config.isVercel ? 4 : 5;
+        return res
+          .status(413)
+          .json({ error: `Uploaded CV exceeds the ${maxMb} MB file size limit.` });
       }
       return res.status(400).json({ error: `Invalid upload: ${err.message}` });
     }

@@ -84,4 +84,36 @@ describe('CV parser and magic-byte validation', () => {
     expect(parsed.projects.some((p) => p.name.startsWith('Established'))).toBe(false);
     expect(parsed.projects.some((p) => p.name.includes('Finalist'))).toBe(false);
   });
+
+  it('extracts text from a PDF buffer via lazy pdf-parse loader', async () => {
+    const stream = 'BT /F1 12 Tf 20 80 Td (Dakiya Grounded Cold Email PDF Resume) Tj ET';
+    const objs = [
+      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+      '3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /MediaBox [0 0 300 144] /Contents 5 0 R >>\nendobj\n',
+      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+      `5 0 obj\n<< /Length ${Buffer.byteLength(stream, 'utf8')} >>\nstream\n${stream}\nendstream\nendobj\n`,
+    ];
+    let pdf = '%PDF-1.4\n';
+    const offsets = [0];
+    for (const o of objs) {
+      offsets.push(Buffer.byteLength(pdf, 'utf8'));
+      pdf += o;
+    }
+    const xrefOffset = Buffer.byteLength(pdf, 'utf8');
+    pdf +=
+      `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` +
+      offsets
+        .slice(1)
+        .map((n) => `${String(n).padStart(10, '0')} 00000 n \n`)
+        .join('') +
+      `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+
+    const extracted = await extractTextFromFile(
+      Buffer.from(pdf, 'utf8'),
+      'resume.pdf',
+      'application/pdf'
+    );
+    expect(extracted).toContain('Dakiya Grounded Cold Email PDF Resume');
+  });
 });

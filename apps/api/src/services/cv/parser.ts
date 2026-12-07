@@ -1,5 +1,4 @@
-import mammoth from 'mammoth';
-import pdfParse from 'pdf-parse';
+import { createRequire } from 'node:module';
 import { ParsedCVSchema, type FactInput, type ParsedCV } from '@dakiya/shared';
 
 const KNOWN_SKILLS = [
@@ -112,7 +111,12 @@ export async function extractTextFromFile(
         'Invalid PDF file: magic bytes do not match %PDF-. Please upload a genuine PDF file.'
       );
     }
-    const data = await pdfParse(buffer);
+    const require = createRequire(import.meta.url);
+    const pdfParse = require('pdf-parse/lib/pdf-parse.js') as (
+      buf: Buffer | Uint8Array
+    ) => Promise<{ text: string }>;
+    // Copy into an unpooled Uint8Array so pdf.js reads at byteOffset 0 instead of a shared Buffer slab.
+    const data = await pdfParse(Uint8Array.from(buffer));
     const text = (data.text ?? '').trim();
     if (text.length < 25) {
       throw new Error(
@@ -131,6 +135,7 @@ export async function extractTextFromFile(
         'Invalid DOCX file: magic bytes do not match OOXML/ZIP header. Please upload a valid DOCX.'
       );
     }
+    const { default: mammoth } = await import('mammoth');
     const result = await mammoth.extractRawText({ buffer });
     const text = (result.value ?? '').trim();
     if (text.length < 20) {
